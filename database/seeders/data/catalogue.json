@@ -1,0 +1,736 @@
+{
+  "categories": [
+    {
+      "slug": "sev",
+      "name": [
+        "સેવ",
+        "Sev",
+        "सेव"
+      ],
+      "description": [
+        "{n} – ચણાના લોટમાંથી બનતી પાતળી અને કરકરી સેવ. ચા, ભેળ, ખમણ કે શાક સાથે માણો.",
+        "{n} – thin, crispy sev made from gram flour. Enjoy with tea, bhel, khaman or as a topping.",
+        "{n} – बेसन से बनी पतली और कुरकुरी सेव। चाय, भेल, खमण या सब्ज़ी के साथ खाएँ।"
+      ],
+      "ingredients": [
+        "ચણાનો લોટ, તેલ, મીઠું, મસાલા",
+        "Gram flour, oil, salt, spices",
+        "बेसन, तेल, नमक, मसाले"
+      ],
+      "sort_order": 1
+    },
+    {
+      "slug": "gathiya",
+      "name": [
+        "ગાંઠિયા",
+        "Gathiya",
+        "गाठिया"
+      ],
+      "description": [
+        "{n} – ગુજરાતી નાસ્તાની શાન. નરમ અને કરકરા ગાંઠિયા ચા અને સંભારા સાથે.",
+        "{n} – a Gujarati snack classic. Soft yet crisp gathiya, best with tea and sambharo.",
+        "{n} – गुजराती नाश्ते की शान। नरम और कुरकुरे गाठिया चाय और संभारे के साथ।"
+      ],
+      "ingredients": [
+        "ચણાનો લોટ, તેલ, અજમો, મીઠું, મરી",
+        "Gram flour, oil, carom seeds, salt, pepper",
+        "बेसन, तेल, अजवाइन, नमक, काली मिर्च"
+      ],
+      "sort_order": 2
+    },
+    {
+      "slug": "chevdo",
+      "name": [
+        "ચેવડો",
+        "Chevdo",
+        "चिवड़ा"
+      ],
+      "description": [
+        "{n} – પૌવા, સીંગદાણા અને મસાલાનો સ્વાદિષ્ટ મેળ. ચા સાથે હળવો નાસ્તો.",
+        "{n} – a tasty mix of flattened rice, peanuts and spices. A light tea-time snack.",
+        "{n} – पोहा, मूंगफली और मसालों का स्वादिष्ट मेल। चाय के साथ हल्का नाश्ता।"
+      ],
+      "ingredients": [
+        "પૌવા, સીંગદાણા, તેલ, મીઠું, ખાંડ, મસાલા",
+        "Flattened rice, peanuts, oil, salt, sugar, spices",
+        "पोहा, मूंगफली, तेल, नमक, चीनी, मसाले"
+      ],
+      "sort_order": 3
+    },
+    {
+      "slug": "mix",
+      "name": [
+        "મિક્સ નમકીન",
+        "Mix Namkeen",
+        "मिक्स नमकीन"
+      ],
+      "description": [
+        "{n} – જુદા જુદા નમકીનનું સ્વાદિષ્ટ મિશ્રણ. એક જ પેકમાં અનેક સ્વાદ.",
+        "{n} – a tasty blend of different namkeen. Many flavours in one pack.",
+        "{n} – अलग-अलग नमकीन का स्वादिष्ट मिश्रण। एक ही पैक में कई स्वाद।"
+      ],
+      "ingredients": [
+        "સેવ, પૌવા, સીંગદાણા, દાળ, તેલ, મીઠું, મસાલા",
+        "Sev, flattened rice, peanuts, lentils, oil, salt, spices",
+        "सेव, पोहा, मूंगफली, दाल, तेल, नमक, मसाले"
+      ],
+      "sort_order": 4
+    },
+    {
+      "slug": "farsan",
+      "name": [
+        "ફરસાણ",
+        "Farsan",
+        "फरसाण"
+      ],
+      "description": [
+        "{n} – ગુજરાતી ફરસાણની પરંપરાગત વાનગી. મહેમાનગતિ અને નાસ્તા માટે.",
+        "{n} – a traditional Gujarati farsan. Perfect for guests and snacking.",
+        "{n} – गुजराती फरसाण की पारंपरिक पेशकश। मेहमानों और नाश्ते के लिए।"
+      ],
+      "ingredients": [
+        "લોટ, તેલ, મીઠું, મસાલા",
+        "Flour, oil, salt, spices",
+        "आटा, तेल, नमक, मसाले"
+      ],
+      "sort_order": 5
+    },
+    {
+      "slug": "chakri",
+      "name": [
+        "ચકરી",
+        "Chakri",
+        "चकरी"
+      ],
+      "description": [
+        "{n} – ચોખાના લોટ અને મસાલાથી બનતી ગોળ ફરતી કરકરી ચકરી.",
+        "{n} – crunchy spiral chakri made from rice flour and spices.",
+        "{n} – चावल के आटे और मसालों से बनी कुरकुरी गोल चकरी।"
+      ],
+      "ingredients": [
+        "ચોખાનો લોટ, તેલ, તલ, મીઠું, મસાલા",
+        "Rice flour, oil, sesame, salt, spices",
+        "चावल का आटा, तेल, तिल, नमक, मसाले"
+      ],
+      "sort_order": 6
+    },
+    {
+      "slug": "khakhra",
+      "name": [
+        "ખાખરા",
+        "Khakhra",
+        "खाखरा"
+      ],
+      "description": [
+        "{n} – પાતળા શેકેલા ગુજરાતી ખાખરા. ચા સાથે કે મુસાફરી માટે હળવો નાસ્તો.",
+        "{n} – thin roasted Gujarati khakhra. A light snack for tea time or travel.",
+        "{n} – पतले सिके हुए गुजराती खाखरा। चाय या सफ़र के लिए हल्का नाश्ता।"
+      ],
+      "ingredients": [
+        "ઘઉંનો લોટ, મેથી, તેલ, મીઠું, મસાલા",
+        "Wheat flour, fenugreek, oil, salt, spices",
+        "गेहूँ का आटा, मेथी, तेल, नमक, मसाले"
+      ],
+      "sort_order": 7
+    },
+    {
+      "slug": "papad",
+      "name": [
+        "પાપડ",
+        "Papad",
+        "पापड़"
+      ],
+      "description": [
+        "{n} – અડદની દાળના પાપડ. શેકીને કે તળીને જમણ સાથે પીરસો.",
+        "{n} – lentil papad. Roast or fry and serve with meals.",
+        "{n} – उड़द दाल के पापड़। सेंककर या तलकर भोजन के साथ परोसें।"
+      ],
+      "ingredients": [
+        "અડદ દાળનો લોટ, મીઠું, મરી, તેલ",
+        "Lentil flour, salt, pepper, oil",
+        "उड़द दाल का आटा, नमक, काली मिर्च, तेल"
+      ],
+      "sort_order": 8
+    },
+    {
+      "slug": "mithai",
+      "name": [
+        "મીઠાઈ",
+        "Sweets",
+        "मिठाई"
+      ],
+      "description": [
+        "{n} – તહેવારો અને પ્રસંગો માટે ખાસ ગુજરાતી મીઠાઈ.",
+        "{n} – a special sweet for festivals and occasions.",
+        "{n} – त्योहारों और अवसरों के लिए ख़ास मिठाई।"
+      ],
+      "ingredients": [
+        "ઘી, ખાંડ, લોટ / કાજુ, સૂકો મેવો",
+        "Ghee, sugar, flour / cashew, dry fruits",
+        "घी, चीनी, आटा / काजू, सूखे मेवे"
+      ],
+      "sort_order": 9
+    },
+    {
+      "slug": "dryfruits",
+      "name": [
+        "ડ્રાયફ્રૂટ્સ",
+        "Dry Fruits",
+        "ड्राइफ्रूट्स"
+      ],
+      "description": [
+        "{n} – પસંદગીના સૂકા મેવા. ભેટ અને રોજિંદા ઉપયોગ માટે.",
+        "{n} – selected dry fruits for gifting and everyday use.",
+        "{n} – चुने हुए सूखे मेवे। उपहार और रोज़ के उपयोग के लिए।"
+      ],
+      "ingredients": [
+        "બદામ, કાજુ, પિસ્તા, કિસમિસ",
+        "Almonds, cashews, pistachios, raisins",
+        "बादाम, काजू, पिस्ता, किशमिश"
+      ],
+      "sort_order": 10
+    },
+    {
+      "slug": "wafers",
+      "name": [
+        "વેફર્સ",
+        "Wafers",
+        "वेफर्स"
+      ],
+      "description": [
+        "{n} – કરકરી વેફર્સ, નાસ્તા માટે સદાબહાર પસંદગી.",
+        "{n} – crispy wafers, an all-time snack favourite.",
+        "{n} – कुरकुरे वेफर्स, नाश्ते की सदाबहार पसंद।"
+      ],
+      "ingredients": [
+        "કેળા / બટાકા, તેલ, મીઠું",
+        "Banana / potato, oil, salt",
+        "केला / आलू, तेल, नमक"
+      ],
+      "sort_order": 11
+    },
+    {
+      "slug": "giftpack",
+      "name": [
+        "ગિફ્ટ પેક",
+        "Gift Packs",
+        "गिफ्ट पैक"
+      ],
+      "description": [
+        "{n} – ભેટ અને પ્રસંગો માટે વિવિધ નમકીનનું ખાસ પેક.",
+        "{n} – a special pack of assorted namkeen for gifting and occasions.",
+        "{n} – उपहार और अवसरों के लिए विभिन्न नमकीन का ख़ास पैक।"
+      ],
+      "ingredients": [
+        "વિવિધ નમકીન અને મીઠાઈ (પેક મુજબ)",
+        "Assorted namkeen and sweets (as per pack)",
+        "विभिन्न नमकीन और मिठाई (पैक के अनुसार)"
+      ],
+      "sort_order": 12
+    }
+  ],
+  "products": [
+    {
+      "slug": "surti-sev",
+      "category": "sev",
+      "name": [
+        "સુરતી સેવ",
+        "Surti Sev",
+        "सूरती सेव"
+      ],
+      "price_per_kg": 320,
+      "mrp_per_kg": 360,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": true,
+      "sort_order": 1
+    },
+    {
+      "slug": "bhavnagari-gathiya",
+      "category": "gathiya",
+      "name": [
+        "ભાવનગરી ગાંઠિયા",
+        "Bhavnagari Gathiya",
+        "भावनगरी गाठिया"
+      ],
+      "price_per_kg": 360,
+      "mrp_per_kg": 400,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 2
+    },
+    {
+      "slug": "lasan-sev",
+      "category": "sev",
+      "name": [
+        "લસણ સેવ",
+        "Garlic Sev",
+        "लहसुन सेव"
+      ],
+      "price_per_kg": 340,
+      "mrp_per_kg": 380,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 3
+    },
+    {
+      "slug": "masala-sev",
+      "category": "sev",
+      "name": [
+        "મસાલા સેવ",
+        "Masala Sev",
+        "मसाला सेव"
+      ],
+      "price_per_kg": 330,
+      "mrp_per_kg": 370,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 4
+    },
+    {
+      "slug": "mix-chevdo",
+      "category": "chevdo",
+      "name": [
+        "મિક્સ ચેવડો",
+        "Mix Chevdo",
+        "मिक्स चिवड़ा"
+      ],
+      "price_per_kg": 300,
+      "mrp_per_kg": 340,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 5
+    },
+    {
+      "slug": "pauva-chevdo",
+      "category": "chevdo",
+      "name": [
+        "પૌવા ચેવડો",
+        "Poha Chevdo",
+        "पोहा चिवड़ा"
+      ],
+      "price_per_kg": 280,
+      "mrp_per_kg": 320,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 6
+    },
+    {
+      "slug": "bhakarwadi",
+      "category": "farsan",
+      "name": [
+        "ભાખરવડી",
+        "Bhakarwadi",
+        "भाखरवड़ी"
+      ],
+      "price_per_kg": 420,
+      "mrp_per_kg": 460,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 0
+      },
+      "is_offer": false,
+      "sort_order": 7
+    },
+    {
+      "slug": "masala-chakri",
+      "category": "chakri",
+      "name": [
+        "મસાલા ચકરી",
+        "Masala Chakri",
+        "मसाला चकरी"
+      ],
+      "price_per_kg": 380,
+      "mrp_per_kg": 420,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": true,
+      "sort_order": 8
+    },
+    {
+      "slug": "methi-khakhra",
+      "category": "khakhra",
+      "name": [
+        "મેથી ખાખરા",
+        "Methi Khakhra",
+        "मेथी खाखरा"
+      ],
+      "price_per_kg": 400,
+      "mrp_per_kg": 440,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": true,
+      "sort_order": 9
+    },
+    {
+      "slug": "special-farsan",
+      "category": "farsan",
+      "name": [
+        "સ્પેશિયલ ફરસાણ",
+        "Special Farsan",
+        "स्पेशल फरसाण"
+      ],
+      "price_per_kg": 360,
+      "mrp_per_kg": 400,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 10
+    },
+    {
+      "slug": "udad-papad",
+      "category": "papad",
+      "name": [
+        "અડદ પાપડ",
+        "Udad Papad",
+        "उड़द पापड़"
+      ],
+      "price_per_kg": 380,
+      "mrp_per_kg": 430,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 11
+    },
+    {
+      "slug": "farsi-puri",
+      "category": "farsan",
+      "name": [
+        "ફરસી પૂરી",
+        "Farsi Puri",
+        "फरसी पूरी"
+      ],
+      "price_per_kg": 340,
+      "mrp_per_kg": 380,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 12
+    },
+    {
+      "slug": "kaju-katli",
+      "category": "mithai",
+      "name": [
+        "કાજુ કતરી",
+        "Kaju Katli",
+        "काजू कतली"
+      ],
+      "price_per_kg": 900,
+      "mrp_per_kg": 1000,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": true,
+      "sort_order": 13
+    },
+    {
+      "slug": "mohanthal",
+      "category": "mithai",
+      "name": [
+        "મોહનથાળ",
+        "Mohanthal",
+        "मोहनथाल"
+      ],
+      "price_per_kg": 560,
+      "mrp_per_kg": 620,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 3,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 14
+    },
+    {
+      "slug": "mix-dryfruits",
+      "category": "dryfruits",
+      "name": [
+        "મિક્સ ડ્રાયફ્રૂટ્સ",
+        "Mixed Dry Fruits",
+        "मिक्स ड्राइफ्रूट्स"
+      ],
+      "price_per_kg": 1100,
+      "mrp_per_kg": 1250,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 15
+    },
+    {
+      "slug": "roasted-almonds",
+      "category": "dryfruits",
+      "name": [
+        "શેકેલી બદામ",
+        "Roasted Almonds",
+        "भुने बादाम"
+      ],
+      "price_per_kg": 1000,
+      "mrp_per_kg": 1150,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 16
+    },
+    {
+      "slug": "banana-wafers",
+      "category": "wafers",
+      "name": [
+        "કેળા વેફર્સ",
+        "Banana Wafers",
+        "केला वेफर्स"
+      ],
+      "price_per_kg": 360,
+      "mrp_per_kg": 400,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 17
+    },
+    {
+      "slug": "potato-wafers",
+      "category": "wafers",
+      "name": [
+        "બટાકા વેફર્સ",
+        "Potato Wafers",
+        "आलू वेफर्स"
+      ],
+      "price_per_kg": 340,
+      "mrp_per_kg": 380,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 18
+    },
+    {
+      "slug": "mix-namkeen",
+      "category": "mix",
+      "name": [
+        "મિક્સ નમકીન",
+        "Mix Namkeen",
+        "मिक्स नमकीन"
+      ],
+      "price_per_kg": 320,
+      "mrp_per_kg": 360,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": true,
+      "sort_order": 19
+    },
+    {
+      "slug": "navratna-mix",
+      "category": "mix",
+      "name": [
+        "નવરત્ન મિક્સ",
+        "Navratna Mix",
+        "नवरत्न मिक्स"
+      ],
+      "price_per_kg": 350,
+      "mrp_per_kg": 390,
+      "weights": [
+        250,
+        500,
+        1000
+      ],
+      "stock": {
+        "250": 40,
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": false,
+      "sort_order": 20
+    },
+    {
+      "slug": "festival-gift-box",
+      "category": "giftpack",
+      "name": [
+        "ફેસ્ટિવલ ગિફ્ટ બોક્સ",
+        "Festival Gift Box",
+        "फेस्टिवल गिफ्ट बॉक्स"
+      ],
+      "price_per_kg": 540,
+      "mrp_per_kg": 600,
+      "weights": [
+        500,
+        1000
+      ],
+      "stock": {
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": true,
+      "sort_order": 21
+    },
+    {
+      "slug": "family-combo",
+      "category": "giftpack",
+      "name": [
+        "ફેમિલી કોમ્બો પેક",
+        "Family Combo Pack",
+        "फैमिली कॉम्बो पैक"
+      ],
+      "price_per_kg": 480,
+      "mrp_per_kg": 550,
+      "weights": [
+        500,
+        1000
+      ],
+      "stock": {
+        "500": 40,
+        "1000": 40
+      },
+      "is_offer": true,
+      "sort_order": 22
+    }
+  ]
+}

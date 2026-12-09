@@ -65,7 +65,7 @@
     wa: '<path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2z"/><path d="M8.8 7.5c.3-.5.9-.5 1.2 0l.8 1.8c.1.3 0 .6-.2.8l-.6.6a6.5 6.5 0 0 0 3.3 3.3l.6-.6c.2-.2.5-.3.8-.2l1.8.8c.5.3.5.9 0 1.2-1 .9-2.3 1.2-4 .4a10 10 0 0 1-4.1-4.1c-.8-1.7-.5-3 .4-4z"/>'
   };
   function ic(n, sz, sw) { return '<svg viewBox="0 0 24 24" width="' + (sz || 20) + '" height="' + (sz || 20) + '" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.9) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
-  function thumb(cat) { return 'images/categories/thumbs/' + cat + '.png'; }
+  function thumb(cat) { return (DN.cat(cat) || {}).thumb || 'images/categories/thumbs/' + cat + '.png'; }
   function empty(icon, text, btnHref, btnText) {
     return '<div class="dn-empty"><span class="dn-empty-ic">' + ic(icon, 40, 1.6) + '</span><p>' + text + '</p>' +
       (btnHref ? '<a href="' + btnHref + '" class="dn-btn dn-btn-red">' + btnText + '</a>' : '') + '</div>';

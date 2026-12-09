@@ -111,9 +111,10 @@ DN.stock = function (p, w) {
   return s;
 };
 DN.money = function (n) { return DN.config.currency + Number(n).toLocaleString('en-IN'); };
-DN.img = function (p) { return DN_PRODUCT_IMG; };
+DN.img = function (p) { return p.img || DN_PRODUCT_IMG; };
 DN.gallery = function (p) {
-  return [DN_PRODUCT_IMG, DN_PRODUCT_IMG, DN_PRODUCT_IMG];
+  var i = DN.img(p);
+  return [i, i, i];
 };
 DN.isServiceable = function (pin) { return DN.config.servicePincodes.indexOf(String(pin)) !== -1; };
 DN.deliveryFor = function (pin) {

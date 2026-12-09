@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@source '../views/admin/**/*.blade.php';
+@source '../views/components/admin/**/*.blade.php';
+@source '../js/admin.js';
+
+/* Brand tokens, shared with the storefront palette (public/css/namkeen.css) */
+@theme {
+    --font-sans: 'Noto Sans Gujarati', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+
+    --color-paper: #fffaf0;
+    --color-paper-deep: #f6eedb;
+    --color-line: #e8dcc2;
+    --color-ink: #2a2f22;
+    --color-ink-soft: #6b6a58;
+    --color-olive: #364127;
+    --color-olive-2: #2a3320;
+    --color-leaf: #6bb252;
+    --color-saffron: #f95f09;
+    --color-saffron-deep: #d94e04;
+    --color-chili: #b5121b;
+
+    --radius-field: 0.625rem;
+    --radius-card: 1rem;
+    --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+    html { -webkit-tap-highlight-color: transparent; }
+    body { @apply bg-paper font-sans text-ink antialiased; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-saffron; }
+    ::selection { @apply bg-saffron/20; }
+}
+
+@layer components {
+    /* ---- form controls ---- */
+    .field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+    .field-hint { @apply mt-1.5 text-xs leading-relaxed text-ink-soft; }
+    .field-error { @apply mt-1.5 flex items-start gap-1.5 text-xs font-semibold text-chili; }
+
+    .control {
+        @apply block min-h-11 w-full rounded-field border border-line bg-white px-3.5 py-2.5 text-[0.9375rem] text-ink
+            placeholder:text-ink-soft/60 transition duration-150 ease-snap
+            hover:border-ink-soft/40 focus:border-saffron focus:ring-4 focus:ring-saffron/15 focus:outline-none;
+    }
+    .control[aria-invalid='true'] { @apply border-chili/70 bg-chili/[0.03] focus:ring-chili/15; }
+    textarea.control { @apply min-h-24 resize-y leading-relaxed; }
+
+    .affix { @apply flex items-stretch rounded-field; }
+    .affix > span {
+        @apply flex shrink-0 items-center rounded-l-field border border-r-0 border-line bg-paper-deep px-3 text-sm font-semibold text-ink-soft;
+    }
+    .affix > .control { @apply rounded-l-none; }
+    /* suffix: control first, label after */
+    .affix > .control:first-child { @apply rounded-l-field rounded-r-none; }
+    .affix > span:last-child:not(:first-child) { @apply rounded-l-none rounded-r-field border-r border-l-0; }
+
+    /* ---- buttons ---- */
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold
+            transition duration-150 ease-snap active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+    }
+    .btn-primary { @apply bg-saffron text-white shadow-[0_6px_16px_-6px] shadow-saffron/60 hover:bg-saffron-deep; }
+    .btn-ghost { @apply text-ink-soft hover:bg-paper-deep hover:text-ink; }
+
+    /* ---- surfaces ---- */
+    .card { @apply rounded-card border border-line bg-white; }
+}

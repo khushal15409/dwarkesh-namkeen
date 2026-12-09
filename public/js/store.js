@@ -92,6 +92,7 @@
   var ICON_PLUS = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 
   DN.card = function (p, mode) {
+    if (!p) return ''; // product removed or hidden in the admin
     var w = DN.firstWeight(p), name = esc(I18N.pick(p.n)), url = 'product.html?id=' + p.id, u = DN.price(p, w);
     var opts = DN.pWeights(p).map(function (x) {
       return '<option value="' + x + '"' + (x === w ? ' selected' : '') + '>' + I18N.t('w.' + x) + (DN.stock(p, x) <= 0 ? ' – ' + I18N.t('card.out') : '') + '</option>';
