@@ -1,0 +1,191 @@
+{
+  "about": {
+    "title": [
+      "અમારા વિશે",
+      "About Us",
+      "हमारे बारे में"
+    ],
+    "content": {
+      "gu": {
+        "lead": "દ્વારકેશ નમકીન – સુરતનો અસલ અને વિશ્વાસપાત્ર નમકીન સ્વાદ.",
+        "intro": "અમે ગુજરાતી નમકીન અને ફરસાણ – સેવ, ગાંઠિયા, ચેવડો, ચકરી, ખાખરા અને બીજું ઘણું – ઓનલાઈન તમારા ઘર સુધી પહોંચાડીએ છીએ.",
+        "body": "હાલમાં અમે સુરત શહેરમાં જ ડિલિવરી આપીએ છીએ. દરેક ઓર્ડરનો ન્યૂનતમ સબટોટલ ₹{min} છે.",
+        "values": [
+          "અસલ સ્વાદ",
+          "તાજગી",
+          "ગુણવત્તા",
+          "સુરતમાં ડિલિવરી"
+        ],
+        "note": "કંપનીની વિગતવાર વાર્તા અને ફોટા માલિક તરફથી મળ્યા પછી અહીં ઉમેરાશે."
+      },
+      "en": {
+        "lead": "Dwarkesh Namkeen – Surat's authentic and trusted namkeen taste.",
+        "intro": "We bring Gujarati namkeen and farsan – sev, gathiya, chevdo, chakri, khakhra and more – to your door online.",
+        "body": "We currently deliver within Surat city only. The minimum product subtotal per order is ₹{min}.",
+        "values": [
+          "Authentic taste",
+          "Freshness",
+          "Quality",
+          "Surat delivery"
+        ],
+        "note": "The full company story and photos will be added here once supplied by the owner."
+      },
+      "hi": {
+        "lead": "द्वारकेश नमकीन – सूरत का असली और भरोसेमंद नमकीन स्वाद।",
+        "intro": "हम गुजराती नमकीन और फरसाण – सेव, गाठिया, चिवड़ा, चकरी, खाखरा और बहुत कुछ – ऑनलाइन आपके घर तक पहुँचाते हैं।",
+        "body": "फ़िलहाल हम केवल सूरत शहर में डिलिवरी देते हैं। हर ऑर्डर का न्यूनतम सबटोटल ₹{min} है।",
+        "values": [
+          "असली स्वाद",
+          "ताज़गी",
+          "गुणवत्ता",
+          "सूरत में डिलिवरी"
+        ],
+        "note": "कंपनी की पूरी कहानी और फ़ोटो मालिक से मिलने पर यहाँ जोड़े जाएँगे।"
+      }
+    }
+  },
+  "privacy": {
+    "title": [
+      "પ્રાઇવસી પોલિસી",
+      "Privacy Policy",
+      "प्राइवेसी पॉलिसी"
+    ],
+    "content": {
+      "gu": {
+        "points": [
+          "ઓર્ડર અને ડિલિવરી માટે જ નામ, મોબાઇલ નંબર અને સરનામું લેવામાં આવે છે.",
+          "તમારી માહિતી ત્રાહિત પક્ષને વેચવામાં આવતી નથી.",
+          "આ ડેમો સાઇટમાં કાર્ટ, વિશલિસ્ટ અને ભાષા ફક્ત તમારા બ્રાઉઝરમાં (localStorage) સેવ થાય છે.",
+          "પ્રાઇવસી સંબંધિત પ્રશ્ન માટે અમારો સંપર્ક કરો."
+        ],
+        "note": "ડ્રાફ્ટ – આ નીતિ માલિક દ્વારા ચકાસીને અંતિમ કરવાની બાકી છે."
+      },
+      "en": {
+        "points": [
+          "Name, mobile number and address are collected only for orders and delivery.",
+          "Your information is not sold to third parties.",
+          "In this demo site the cart, wishlist and language are saved only in your browser (localStorage).",
+          "Contact us for any privacy-related question."
+        ],
+        "note": "Draft – this policy is to be reviewed and finalised by the business owner."
+      },
+      "hi": {
+        "points": [
+          "नाम, मोबाइल नंबर और पता केवल ऑर्डर और डिलिवरी के लिए लिया जाता है।",
+          "आपकी जानकारी तीसरे पक्ष को बेची नहीं जाती।",
+          "इस डेमो साइट में कार्ट, विशलिस्ट और भाषा केवल आपके ब्राउज़र (localStorage) में सेव होती हैं।",
+          "गोपनीयता से जुड़े प्रश्न के लिए हमसे संपर्क करें।"
+        ],
+        "note": "ड्राफ़्ट – इस नीति को मालिक द्वारा जाँचकर अंतिम रूप दिया जाना बाकी है।"
+      }
+    }
+  },
+  "terms": {
+    "title": [
+      "નિયમો અને શરતો",
+      "Terms & Conditions",
+      "नियम और शर्तें"
+    ],
+    "content": {
+      "gu": {
+        "points": [
+          "બધી કિંમતો ભારતીય રૂપિયામાં (₹) છે અને ફેરફારને પાત્ર છે.",
+          "ન્યૂનતમ ઓર્ડર (પ્રોડક્ટ સબટોટલ) ₹{min} છે.",
+          "ડિલિવરી ફક્ત સુરત શહેરના સેવાયોગ્ય વિસ્તારોમાં થાય છે.",
+          "સ્ટોક ઉપલબ્ધતા પર ઓર્ડર આધારિત છે.",
+          "ડિલિવરી ચાર્જ ગ્રાહકે ચૂકવવાનો રહેશે."
+        ],
+        "note": "ડ્રાફ્ટ – આ નીતિ માલિક દ્વારા ચકાસીને અંતિમ કરવાની બાકી છે."
+      },
+      "en": {
+        "points": [
+          "All prices are in Indian Rupees (₹) and may change.",
+          "Minimum order (product subtotal) is ₹{min}.",
+          "Delivery is only within serviceable areas of Surat city.",
+          "Orders depend on stock availability.",
+          "The delivery charge is payable by the customer."
+        ],
+        "note": "Draft – this policy is to be reviewed and finalised by the business owner."
+      },
+      "hi": {
+        "points": [
+          "सभी कीमतें भारतीय रुपये (₹) में हैं और बदल सकती हैं।",
+          "न्यूनतम ऑर्डर (प्रोडक्ट सबटोटल) ₹{min} है।",
+          "डिलिवरी केवल सूरत शहर के सेवा क्षेत्रों में होती है।",
+          "ऑर्डर स्टॉक की उपलब्धता पर निर्भर है।",
+          "डिलिवरी चार्ज ग्राहक को देना होगा।"
+        ],
+        "note": "ड्राफ़्ट – इस नीति को मालिक द्वारा जाँचकर अंतिम रूप दिया जाना बाकी है।"
+      }
+    }
+  },
+  "shipping": {
+    "title": [
+      "શિપિંગ પોલિસી",
+      "Shipping Policy",
+      "शिपिंग पॉलिसी"
+    ],
+    "content": {
+      "gu": {
+        "points": [
+          "અમે હાલમાં ફક્ત સુરત શહેરમાં ડિલિવરી આપીએ છીએ.",
+          "ચેકઆઉટમાં પિનકોડ ચકાસવામાં આવે છે; સેવા બહારના પિનકોડ સ્વીકારાતા નથી.",
+          "ડિલિવરી ચાર્જ ગ્રાહક ચૂકવે છે અને તે વિસ્તાર મુજબ અલગ હોઈ શકે છે.",
+          "ડિલિવરી સમય અને ચાર્જની અંતિમ વિગતો માલિક દ્વારા ઉમેરાશે."
+        ],
+        "note": "ડ્રાફ્ટ – આ નીતિ માલિક દ્વારા ચકાસીને અંતિમ કરવાની બાકી છે."
+      },
+      "en": {
+        "points": [
+          "We currently deliver only within Surat city.",
+          "The pincode is verified at checkout; pincodes outside the service area are not accepted.",
+          "The delivery charge is paid by the customer and may vary by area.",
+          "Final delivery timings and charges will be added by the owner."
+        ],
+        "note": "Draft – this policy is to be reviewed and finalised by the business owner."
+      },
+      "hi": {
+        "points": [
+          "हम फ़िलहाल केवल सूरत शहर में डिलिवरी देते हैं।",
+          "चेकआउट में पिनकोड जाँचा जाता है; सेवा क्षेत्र के बाहर के पिनकोड स्वीकार नहीं होते।",
+          "डिलिवरी चार्ज ग्राहक देता है और क्षेत्र के अनुसार अलग हो सकता है।",
+          "डिलिवरी समय और चार्ज की अंतिम जानकारी मालिक द्वारा जोड़ी जाएगी।"
+        ],
+        "note": "ड्राफ़्ट – इस नीति को मालिक द्वारा जाँचकर अंतिम रूप दिया जाना बाकी है।"
+      }
+    }
+  },
+  "refund": {
+    "title": [
+      "રિટર્ન અને રિફંડ પોલિસી",
+      "Return & Refund Policy",
+      "रिटर्न और रिफंड पॉलिसी"
+    ],
+    "content": {
+      "gu": {
+        "points": [
+          "ખાદ્ય પદાર્થ હોવાથી સામાન્ય રીતે ખોલેલા પેકનું રિટર્ન શક્ય નથી.",
+          "જો પ્રોડક્ટ નુકસાન પામેલ અથવા ખોટું મળે તો ડિલિવરી મળ્યા પછી તરત અમારો સંપર્ક કરો.",
+          "રિફંડ/બદલીની અંતિમ શરતો અને સમયમર્યાદા માલિક દ્વારા ઉમેરાશે."
+        ],
+        "note": "ડ્રાફ્ટ – આ નીતિ માલિક દ્વારા ચકાસીને અંતિમ કરવાની બાકી છે."
+      },
+      "en": {
+        "points": [
+          "As these are food items, opened packs generally cannot be returned.",
+          "If a product arrives damaged or incorrect, contact us right after delivery.",
+          "Final refund/replacement terms and time limits will be added by the owner."
+        ],
+        "note": "Draft – this policy is to be reviewed and finalised by the business owner."
+      },
+      "hi": {
+        "points": [
+          "खाद्य पदार्थ होने से खुले पैक आम तौर पर वापस नहीं हो सकते।",
+          "यदि प्रोडक्ट क्षतिग्रस्त या ग़लत मिले तो डिलिवरी के तुरंत बाद हमसे संपर्क करें।",
+          "रिफंड/बदलाव की अंतिम शर्तें और समय-सीमा मालिक द्वारा जोड़ी जाएगी।"
+        ],
+        "note": "ड्राफ़्ट – इस नीति को मालिक द्वारा जाँचकर अंतिम रूप दिया जाना बाकी है।"
+      }
+    }
+  }
+}

@@ -2,18 +2,18 @@
     <script src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('js/plugins.js') }}"></script>
-    <script src="{{ asset('js/sprite.js') }}"></script>
-    <script src="{{ asset('js/data.js') }}"></script>
-    <script>
-      Object.assign(DN.config, @json($storeConfig));
-      DN.categories = @json($catalogue['categories']).map(function (c) { c.img = c.img || DN_CAT_IMG; return c; });
-      DN.products = @json($catalogue['products']);
-    </script>
-    <script src="{{ asset('js/i18n.js') }}"></script>
-    <script src="{{ asset('js/i18n-content.js') }}"></script>
-    <script>I18N.extend(@json($catalogue['i18n']));</script>
-    <script src="{{ asset('js/store.js') }}"></script>
-    <script src="{{ asset('js/layout.js') }}"></script>
-    <script src="{{ asset('js/pages.js') }}"></script>
     <script src="{{ asset('js/script.js') }}"></script>
+    {{-- Texts the enhancement script shows when a pack changes or an action finishes without a reload. --}}
+    <script>window.DN_T = {!! json_encode([
+        'out' => __('dn.card.out'),
+        'low' => __('dn.card.low', ['n' => '__N__']),
+        'off' => __('dn.card.off', ['n' => '__N__']),
+        'per' => __('dn.pd.per', ['w' => '__W__']),
+        'instock' => __('dn.pd.instock'),
+        'viewCart' => __('dn.cart.view'),
+        'close' => __('dn.aria.close'),
+        'placing' => __('dn.co.placing'),
+        'failed' => __('dn.co.err.net'),
+    ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!};</script>
+    <script src="{{ asset('js/store.js') }}"></script>
     @stack('scripts')

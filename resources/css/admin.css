@@ -1,8 +1,12 @@
+@layer theme, base, components, utilities;
+/* Vendor CSS goes in the base layer so the admin's own component styles win. */
+@import 'select2/dist/css/select2.css' layer(base);
 @import 'tailwindcss';
 
 @source '../views/admin/**/*.blade.php';
 @source '../views/components/admin/**/*.blade.php';
 @source '../js/admin.js';
+@source '../js/admin/*.js';
 
 /* Brand tokens, shared with the storefront palette (public/css/namkeen.css) */
 @theme {
@@ -64,5 +68,173 @@
     .btn-ghost { @apply text-ink-soft hover:bg-paper-deep hover:text-ink; }
 
     /* ---- surfaces ---- */
-    .card { @apply rounded-card border border-line bg-white; }
+    .card { @apply rounded-card border border-line/80 bg-white shadow-[0_1px_2px_rgb(42_51_32/0.04),0_12px_32px_-18px_rgb(42_51_32/0.14)]; }
+}
+
+/* ---- Select2, restyled as .control ---- */
+@layer components {
+    .select2-container { @apply text-[0.9375rem]; }
+    .select2-container--default .select2-selection--single {
+        @apply flex h-auto min-h-11 items-center rounded-field border border-line bg-white py-0 pr-9 pl-3.5 transition duration-150 hover:border-ink-soft/40;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__rendered { @apply truncate p-0 leading-snug text-ink; }
+    .select2-container--default .select2-selection--single .select2-selection__placeholder { @apply text-ink-soft/70; }
+    .select2-container--default .select2-selection--single .select2-selection__arrow { @apply top-0 right-2.5 h-full; }
+    .select2-container--default .select2-selection--single .select2-selection__arrow b { border-top-color: var(--color-ink-soft); }
+    .select2-container--default.select2-container--open .select2-selection--single,
+    .select2-container--default.select2-container--focus .select2-selection--single { @apply border-saffron ring-4 ring-saffron/15 outline-none; }
+    .select2-container.is-invalid .select2-selection--single { @apply border-chili/70 bg-chili/[0.03]; }
+    .select2-container--disabled .select2-selection--single { @apply cursor-not-allowed bg-paper opacity-60; }
+    .select2-dropdown { @apply z-[70] overflow-hidden rounded-field border border-line bg-white shadow-[0_18px_40px_-16px] shadow-olive-2/35; }
+    .select2-container--open .select2-dropdown--below { @apply mt-1 rounded-field border-t; }
+    .select2-container--open .select2-dropdown--above { @apply -mt-1 rounded-field border-b; }
+    .select2-search--dropdown { @apply border-b border-line/70 p-2; }
+    .select2-container--default .select2-search--dropdown .select2-search__field {
+        @apply min-h-10 rounded-lg border border-line px-3 text-sm focus:border-saffron focus:outline-none;
+    }
+    .select2-results__option { @apply px-3.5 py-2.5 text-sm; }
+    .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable { @apply bg-saffron/10 text-ink; }
+    .select2-container--default .select2-results__option--selected { @apply bg-paper-deep font-semibold; }
+    .select2-container--default .select2-results__option--disabled { @apply text-ink-soft/50; }
+    .select2-container--default .select2-results > .select2-results__options { @apply max-h-72; }
+    .s2-option { @apply flex items-center gap-2.5; }
+    .s2-option img { @apply size-8 shrink-0 rounded-md border border-line object-cover; }
+}
+
+@layer components {
+    /* ---- shell ---- */
+    .menu-item { @apply flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-ink transition hover:bg-paper-deep; }
+    .admin-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.15) transparent; }
+    details[data-menu] > div { animation: menu-in 150ms var(--ease-snap); }
+}
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+
+@layer components {
+    /* ---- dashboard ---- */
+    .kpi { @apply relative overflow-hidden p-5 text-ink sm:p-6; }
+    .kpi-icon { @apply grid size-9 place-items-center rounded-xl bg-saffron/10 text-saffron; }
+    .kpi--feature {
+        @apply border-olive-2 bg-olive-2 text-white;
+        background-image: radial-gradient(circle at 100% 0, rgb(249 95 9 / 0.45), transparent 55%),
+            radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0);
+        background-size: auto, 14px 14px;
+    }
+    .kpi--feature .kpi-icon { @apply bg-white/10 text-white; }
+    .kpi-change { @apply inline-flex items-center gap-1 rounded-full bg-ink-soft/10 px-2 py-0.5 font-bold tabular-nums; }
+    .kpi-change--up { @apply bg-leaf/15 text-olive; }
+    .kpi-change--down { @apply bg-chili/10 text-chili; }
+    .kpi--feature .kpi-change { @apply bg-white/12 text-white; }
+    .link-more { @apply inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-saffron hover:text-saffron-deep; }
+    .quick-tile {
+        @apply flex min-h-24 flex-col items-start justify-between gap-3 rounded-2xl border border-line/80 bg-paper/50 p-3.5
+            transition duration-150 ease-snap hover:-translate-y-0.5 hover:border-saffron/40 hover:bg-white hover:shadow-md;
+    }
+}
+
+@layer components {
+    .tone-swatch {
+        @apply flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line py-1.5 pr-4 pl-1.5 transition
+            hover:border-ink-soft/40 has-[:checked]:border-saffron has-[:checked]:bg-saffron/5 has-[:checked]:ring-4 has-[:checked]:ring-saffron/15
+            has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-saffron;
+    }
+    .tone-swatch[hidden] { display: none; }
+}
+
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* ---- Data tables (DataTables + Responsive), see components/admin/data-table.blade.php ---- */
+@layer components {
+    .dt-card { @apply overflow-hidden; }
+    .list-toolbar:has(+ .dt-card) { @apply rounded-b-none border-b-0 shadow-none; }
+    .list-toolbar + .dt-card { @apply rounded-t-none; }
+    .list-toolbar:not(:has(+ .dt-card)) { @apply mb-5; }
+    .list-toolbar + .dt-card table.dt thead th { @apply border-t border-line/70; }
+    .dt-card[data-dt-error]::after { content: 'Could not load this list. Reload the page to try again.'; @apply block border-t border-line/70 px-5 py-3 text-sm font-semibold text-chili; }
+    table.dt { @apply w-full border-collapse text-sm; }
+    table.dt thead th {
+        @apply relative border-b border-line/70 bg-paper/60 px-4 py-3 text-left text-xs font-bold tracking-wider whitespace-nowrap text-ink-soft uppercase sm:px-5;
+    }
+    table.dt thead th.dt-orderable-asc, table.dt thead th.dt-orderable-desc { @apply cursor-pointer select-none transition hover:text-ink; }
+    table.dt thead th.dt-ordering-asc, table.dt thead th.dt-ordering-desc { @apply text-ink; }
+    table.dt .dt-column-order { @apply ml-1.5 inline-flex flex-col align-middle text-[0.5rem] leading-[0.55rem] opacity-40; }
+    table.dt .dt-orderable-asc .dt-column-order::before { content: '▲'; }
+    table.dt .dt-orderable-desc .dt-column-order::after { content: '▼'; }
+    table.dt .dt-ordering-asc .dt-column-order { @apply opacity-100; }
+    table.dt .dt-ordering-asc .dt-column-order::after, table.dt .dt-ordering-desc .dt-column-order::before { @apply opacity-25; }
+    table.dt .dt-ordering-desc .dt-column-order { @apply opacity-100; }
+    table.dt tbody td { @apply border-t border-line/70 px-4 py-3 align-middle sm:px-5; }
+    table.dt tbody tr:first-child td { @apply border-t-0; }
+    table.dt tbody > tr:not(.child) { @apply transition-colors duration-150 hover:bg-paper/50; }
+    table.dt td.dt-empty { @apply py-12 text-center text-sm text-ink-soft; }
+
+    /* Columns that do not fit move under their row on small screens. */
+    table.dt tr.child > td { @apply bg-paper/40 pt-0; }
+    table.dt ul.dtr-details { @apply m-0 grid w-full list-none gap-2 p-0; }
+    table.dt ul.dtr-details > li { @apply flex items-center justify-between gap-4 border-b border-dashed border-line/70 pb-2 last:border-b-0 last:pb-0; }
+    table.dt .dtr-title { @apply text-xs font-bold tracking-wider text-ink-soft uppercase; }
+    table.dt .dtr-title:empty { @apply hidden; }
+    table.dt .dtr-data { @apply min-w-0 text-right; }
+
+    .dt-container { @apply relative; }
+    .dt-layout-row { @apply flex flex-wrap items-center justify-between gap-3; }
+    .dt-layout-row.dt-layout-table { @apply block; }
+    .dt-container > .dt-layout-row:first-child:not(.dt-layout-table) { @apply border-b border-line/70 px-4 py-3 sm:px-5; }
+    .dt-container > .dt-layout-row:last-child:not(.dt-layout-table) { @apply border-t border-line/70 px-4 py-3 sm:px-5; }
+    .dt-layout-cell { @apply flex flex-wrap items-center gap-3; }
+    .dt-layout-table > .dt-layout-cell { @apply block w-full; }
+    .dt-layout-start:empty, .dt-layout-end:empty { @apply hidden; }
+    .dt-info { @apply text-sm text-ink-soft tabular-nums; }
+    .dt-length { @apply flex items-center gap-2 text-sm text-ink-soft; }
+    .dt-length select { @apply min-h-9 rounded-field border border-line bg-white px-2 text-sm text-ink focus:border-saffron focus:outline-none; }
+    .dt-length label { @apply whitespace-nowrap; }
+    .dt-search input { @apply min-h-11 w-full rounded-field border border-line bg-white px-3.5 text-[0.9375rem] focus:border-saffron focus:ring-4 focus:ring-saffron/15 focus:outline-none sm:w-64; }
+    .dt-paging nav { @apply flex flex-wrap items-center gap-1; }
+    .dt-paging-button {
+        @apply grid min-h-10 min-w-10 place-items-center rounded-full border border-transparent px-2 text-sm font-semibold text-ink-soft tabular-nums transition hover:border-line hover:bg-white hover:text-ink;
+    }
+    .dt-paging-button.current { @apply bg-olive text-white hover:border-olive hover:bg-olive hover:text-white; }
+    .dt-paging-button.disabled { @apply pointer-events-none opacity-35; }
+    .dt-paging .ellipsis { @apply px-1 text-ink-soft; }
+    .dt-processing { @apply absolute inset-0 z-10 grid place-items-center bg-white/60 backdrop-blur-[1px]; }
+    .dt-processing > div { @apply hidden; }
+    .dt-spinner { @apply block size-7 animate-spin rounded-full border-3 border-saffron/25 border-t-saffron; }
+}
+
+@layer components {
+    /* ---- list toolbar (x-admin.list-toolbar) ---- */
+    .list-toolbar { @apply relative z-20; }
+    .tb-toggle {
+        @apply relative inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink
+            transition hover:border-ink-soft/40 max-sm:px-3.5;
+    }
+    .list-toolbar[data-filters-open] .tb-toggle { @apply border-olive bg-olive text-white; }
+    .tb-count { @apply grid min-w-5 place-items-center rounded-full bg-saffron px-1 text-[0.6875rem] leading-5 font-bold text-white; }
+    .tb-count[hidden] { display: none; }
+    .tb-label { @apply mb-1.5 block text-xs font-bold tracking-wider text-ink-soft uppercase; }
+    .tb-head, .tb-foot { @apply flex items-center justify-between gap-3; }
+    .tb-head { @apply mb-3; }
+    .tb-foot { @apply mt-5 border-t border-line/70 pt-4; }
+    .tb-fields { @apply grid gap-4; }
+    .tb-scrim { @apply hidden; }
+
+    /* Closed: hidden. Open: a bottom sheet on phones, a dropdown under the toolbar from sm up. */
+    .tb-filters { @apply hidden; }
+    .list-toolbar[data-filters-open] .tb-filters {
+        @apply fixed inset-x-0 bottom-0 z-[60] block max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]
+            shadow-[0_-24px_48px_-16px_rgb(42_51_32/0.3)] sm:absolute sm:inset-x-auto sm:top-full sm:right-4 sm:bottom-auto sm:mt-2 sm:w-80
+            sm:rounded-2xl sm:border sm:border-line sm:pb-5;
+        animation: menu-in 150ms var(--ease-snap);
+    }
+    .list-toolbar[data-filters-open] .tb-scrim { @apply fixed inset-0 z-[55] block bg-olive-2/45 backdrop-blur-[2px] sm:hidden; }
+
+    /* Inline mode on wide screens: fields sit in the toolbar row, no panel chrome. */
+    @media (width >= 64rem) {
+        .tb-filters[data-mode='inline'] { @apply static contents; animation: none; }
+        .tb-filters[data-mode='inline'] .tb-head, .tb-filters[data-mode='inline'] .tb-foot { @apply hidden; }
+        .tb-filters[data-mode='inline'] .tb-fields { @apply contents; }
+        .tb-filters[data-mode='inline'] .tb-field { @apply w-48 shrink-0; }
+        .tb-filters[data-mode='inline'] .tb-label { @apply sr-only; }
+        .list-toolbar[data-filters-open] .tb-filters[data-mode='inline'] { @apply static contents shadow-none; }
+    }
 }

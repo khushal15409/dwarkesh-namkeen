@@ -3,26 +3,73 @@
 namespace App\Services;
 
 use App\Models\Category;
+use App\Models\HomeSectionItem;
 use App\Models\Product;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Cache;
 
-/**
- * Active categories and products in the shapes public/js expects:
- * DN.categories, DN.products and the I18N keys cat.*, desc.*, ing.*.
- */
+/** Live categories and products for the storefront, cached until the admin changes them. */
 class Catalogue
 {
-    private const CACHE_KEY = 'store.catalogue';
+    private const CACHE_KEY = 'store.catalogue.models';
+
+    /** @var array{categories: Collection<int, Category>, products: Collection<int, Product>, sections: array<string, list<string>>}|null */
+    private ?array $data = null;
 
     public static function flush(): void
     {
         Cache::forget(self::CACHE_KEY);
+        app()->forgetInstance(self::class); // the per-request copy, if one was read already
     }
 
-    /** @return array{categories: list<array>, products: list<array>, i18n: array<string, list<string>>} */
-    public function forStorefront(): array
+    /** Fallback picture when an admin has not uploaded one (`category`, `product` or `blog`). */
+    public static function placeholder(string $kind): string
     {
-        return Cache::rememberForever(self::CACHE_KEY, fn () => $this->build());
+        return asset(str_replace(' ', '%20', config('admin.placeholder_images.'.$kind)));
+    }
+
+    /** @return Collection<int, Category> */
+    public function categories(): Collection
+    {
+        return $this->data()['categories'];
+    }
+
+    /** @return Collection<int, Product> each with its category loaded */
+    public function products(): Collection
+    {
+        return $this->data()['products'];
+    }
+
+    public function category(?string $slug): ?Category
+    {
+        return $slug ? $this->categories()->firstWhere('slug', $slug) : null;
+    }
+
+    public function product(?string $slug): ?Product
+    {
+        return $slug ? $this->products()->firstWhere('slug', $slug) : null;
+    }
+
+    /** Home page picks for one section, in the admin's order. @return Collection<int, Product> */
+    public function section(string $section): Collection
+    {
+        $bySlug = $this->products()->keyBy('slug');
+
+        return Collection::make($this->data()['sections'][$section] ?? [])
+            ->map(fn (string $slug) => $bySlug->get($slug))
+            ->filter()
+            ->values();
+    }
+
+    /** Slugs per home section, for checks and tests. @return array<string, list<string>> */
+    public function sections(): array
+    {
+        return $this->data()['sections'];
+    }
+
+    private function data(): array
+    {
+        return $this->data ??= Cache::rememberForever(self::CACHE_KEY, fn () => $this->build());
     }
 
     private function build(): array
@@ -33,48 +80,18 @@ class Catalogue
             ->where('is_active', true)
             ->whereIn('category_id', $categories->pluck('id'))
             ->ordered()
-            ->get(['id', 'category_id', 'slug', 'name_gu', 'name_en', 'name_hi', 'price_per_kg', 'mrp_per_kg', 'weights', 'stock', 'image', 'is_offer']);
+            ->get();
+        $byId = $categories->keyBy('id');
+        $products->each(fn (Product $p) => $p->setRelation('category', $byId[$p->category_id]));
 
-        $slugs = $categories->pluck('slug', 'id');
-        $i18n = [];
-        foreach ($categories as $c) {
-            $i18n['cat.'.$c->slug] = [$c->name_gu, $c->name_en, (string) $c->name_hi];
-            $i18n['desc.'.$c->slug] = [(string) $c->description_gu, (string) $c->description_en, (string) $c->description_hi];
-            $i18n['ing.'.$c->slug] = [(string) $c->ingredients_gu, (string) $c->ingredients_en, (string) $c->ingredients_hi];
+        $live = $products->pluck('slug', 'id')->all();
+        $sections = array_fill_keys(array_keys(HomeSectionItem::SECTIONS), []);
+        foreach (HomeSectionItem::query()->orderBy('position')->get(['section', 'product_id']) as $item) {
+            if (isset($live[$item->product_id], $sections[$item->section])) {
+                $sections[$item->section][] = $live[$item->product_id];
+            }
         }
 
-        return [
-            'categories' => $categories->map(fn (Category $c) => [
-                'id' => $c->slug,
-                'img' => self::imageUrl($c->image),
-                'thumb' => $this->categoryThumb($c),
-            ])->values()->all(),
-            'products' => $products->map(fn (Product $p) => [
-                'id' => $p->slug,
-                'cat' => $slugs[$p->category_id],
-                'n' => [$p->name_gu, $p->name_en, (string) $p->name_hi],
-                'kg' => $p->price_per_kg,
-                'mrpKg' => $p->mrp_per_kg,
-                'weights' => array_values($p->weights),
-                'stock' => (object) $p->stock,
-                'offer' => $p->is_offer ? 1 : 0,
-                'img' => self::imageUrl($p->image),
-            ])->values()->all(),
-            'i18n' => $i18n,
-        ];
-    }
-
-    /** Relative URL, like the storefront's own image paths (every page sits at the site root). */
-    public static function imageUrl(?string $path): ?string
-    {
-        return $path ? 'storage/'.$path : null;
-    }
-
-    /** Small icon next to the category name on product pages: the bundled thumb if one exists. */
-    private function categoryThumb(Category $c): ?string
-    {
-        $bundled = 'images/categories/thumbs/'.$c->slug.'.png';
-
-        return file_exists(public_path($bundled)) ? $bundled : self::imageUrl($c->image);
+        return ['categories' => $categories, 'products' => $products, 'sections' => $sections];
     }
 }

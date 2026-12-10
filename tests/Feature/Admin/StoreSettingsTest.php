@@ -67,14 +67,17 @@ class StoreSettingsTest extends TestCase
             ->assertRedirect('/admin/settings')
             ->assertSessionHasNoErrors();
 
-        $config = app(StoreSettings::class)->forStorefront();
-        $this->assertSame('919876543210', $config['whatsapp']);
-        $this->assertSame(['395001', '395002', '395007'], $config['servicePincodes']);
-        $this->assertEquals((object) ['395007' => 70], $config['areaCharges']);
-        $this->assertSame(600, $config['minOrder']);
-        $this->assertFalse($config['demoPrices']);
+        $store = app(StoreSettings::class);
+        $this->assertSame('919876543210', $store->get('whatsapp'));
+        $this->assertSame(['395001', '395002', '395007'], $store->get('service_pincodes'));
+        $this->assertTrue($store->isServiceable('395002'));
+        $this->assertSame(70, $store->deliveryChargeFor('395007'));
+        $this->assertSame(600, $store->get('min_order'));
+        $this->assertFalse($store->get('demo_prices'));
 
-        $this->get('/')->assertOk()->assertSee('"whatsapp":"919876543210"', false);
+        $this->withSession(['locale' => 'en'])->get('/contact')->assertOk()
+            ->assertSee('https://wa.me/919876543210', false)
+            ->assertSee('₹600 minimum order');
     }
 
     public function test_invalid_values_are_rejected_and_nothing_is_saved(): void

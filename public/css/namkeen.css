@@ -913,7 +913,7 @@ header.dn-header .dn-badge {
 @media (max-width: 575px) {
   .dn-citem { grid-template-columns: 76px 1fr 36px; grid-template-areas: "img info del" "img qty line"; row-gap: 8px; }
   .dn-citem-img { grid-area: img; width: 76px; height: 76px; } .dn-citem-info { grid-area: info; } .dn-citem-del { grid-area: del; }
-  .dn-citem .dn-qty { grid-area: qty; justify-self: start; } .dn-citem-line { grid-area: line; grid-column: 2 / 4; }
+  .dn-citem .dn-qty { grid-area: qty; justify-self: start; } .dn-citem-line { grid-area: line; grid-column: 2 / 4; justify-self: end; }
 }
 .dn-pin { display: flex; align-items: center; height: 50px; padding: 4px 4px 4px 14px; background: #fffdf8; border: 1.5px solid #ecdcc0; border-radius: 12px; }
 .dn-pin svg { color: var(--dn-red); flex: 0 0 auto; }
@@ -1181,3 +1181,10 @@ header.dn-header .dn-badge {
   .dn-trust li { flex-direction: row; justify-content: flex-start; text-align: left; padding: 8px 12px; }
 }
 @media (max-width: 1199px) { .dn-hero-prev, .dn-hero-next { display: none !important; } }
+
+/* ---- server-rendered forms: buttons that replaced the old script-driven links ---- */
+button.dn-pc-add { border: 0; cursor: pointer; }
+button.dn-pc-add:disabled { opacity: .5; cursor: not-allowed; }
+button.dn-pc-wish { padding: 0; cursor: pointer; }
+.dn-link { font-weight: 700; color: var(--dn-red); text-decoration: none; }
+.dn-link:hover { text-decoration: underline; }

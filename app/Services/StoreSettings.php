@@ -11,10 +11,12 @@ class StoreSettings
 {
     private const CACHE_KEY = 'store.settings';
 
+    private ?array $loaded = null;
+
     /** @return array<string, mixed> */
     public function all(): array
     {
-        return Cache::rememberForever(self::CACHE_KEY, function () {
+        return $this->loaded ??= Cache::rememberForever(self::CACHE_KEY, function () {
             $saved = Setting::query()->pluck('value', 'key')->all();
 
             return array_replace(config('store'), array_intersect_key($saved, config('store')));
@@ -33,26 +35,40 @@ class StoreSettings
         });
 
         Cache::forget(self::CACHE_KEY);
+        $this->loaded = null;
     }
 
-    /** The same settings in the shape public/js/data.js expects for DN.config. */
-    public function forStorefront(): array
+    public function get(string $key): mixed
     {
-        $s = $this->all();
+        return $this->all()[$key] ?? null;
+    }
 
-        return [
-            'brand' => $s['brand'],
-            'phone' => $s['phone'],
-            'whatsapp' => $s['whatsapp'],
-            'email' => $s['email'],
-            'address' => $s['address'],
-            'social' => $s['social'],
-            'minOrder' => $s['min_order'],
-            'defaultDeliveryCharge' => $s['delivery_charge'],
-            'areaCharges' => (object) collect($s['area_charges'])->pluck('charge', 'pincode')->all(),
-            'serviceCity' => $s['service_city'],
-            'servicePincodes' => array_values($s['service_pincodes']),
-            'demoPrices' => (bool) $s['demo_prices'],
-        ];
+    public function isServiceable(string $pincode): bool
+    {
+        return in_array($pincode, array_map('strval', $this->get('service_pincodes')), true);
+    }
+
+    /** The area charge for this pincode, else the standard delivery charge. */
+    public function deliveryChargeFor(string $pincode): int
+    {
+        $area = collect($this->get('area_charges'))->firstWhere('pincode', $pincode);
+
+        return (int) ($area['charge'] ?? $this->get('delivery_charge'));
+    }
+
+    /** tel: link for the shop phone, or '' when none is set. */
+    public function phoneHref(): string
+    {
+        $phone = preg_replace('/[^+\d]/', '', (string) $this->get('phone'));
+
+        return $phone !== '' ? 'tel:'.$phone : '';
+    }
+
+    /** wa.me chat link with an optional greeting, or '' when no WhatsApp number is set. */
+    public function whatsappLink(string $text = ''): string
+    {
+        $number = $this->get('whatsapp');
+
+        return $number ? 'https://wa.me/'.$number.($text !== '' ? '?text='.rawurlencode($text) : '') : '';
     }
 }

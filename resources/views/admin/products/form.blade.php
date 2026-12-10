@@ -21,11 +21,10 @@
 
         <div class="grid items-start gap-5 sm:gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
             <div class="grid min-w-0 gap-5 sm:gap-6">
-                <x-admin.card title="Product details" icon="package" description="Shoppers see the name in the language they pick.">
-                    <x-admin.input name="name_gu" label="Name in Gujarati" :value="$product->name_gu" required maxlength="120" placeholder="સુરતી સેવ" class="sm:col-span-2" />
-                    <x-admin.input name="name_en" label="Name in English" :value="$product->name_en" required maxlength="120" placeholder="Surti Sev" data-slug-source />
-                    <x-admin.input name="name_hi" label="Name in Hindi" :value="$product->name_hi" maxlength="120" placeholder="सूरती सेव" hint="Optional. English is shown if empty." />
+                <x-admin.lang-tabs title="Name" description="Shoppers see the name in the language they pick."
+                    view="admin.products.lang-fields" :with="['product' => $product]" />
 
+                <x-admin.card title="Product details" icon="package">
                     <div>
                         <label for="f-category_id" class="field-label">Category</label>
                         <select id="f-category_id" name="category_id" class="control" required @error('category_id') aria-invalid="true" @enderror>
@@ -39,7 +38,7 @@
                         <p class="field-hint">Description and ingredients come from the category.</p>
                         <x-admin.error :message="$errors->first('category_id')" />
                     </div>
-                    <x-admin.input name="slug" label="Web address" prefix="?id=" :value="$product->slug" required maxlength="80" placeholder="surti-sev" data-slug-target
+                    <x-admin.input name="slug" label="Web address" prefix="/product/" :value="$product->slug" required maxlength="80" placeholder="surti-sev" data-slug-target
                         :hint="$editing ? 'Changing this breaks old links and empties it from carts.' : 'Filled from the English name.'" />
                 </x-admin.card>
 

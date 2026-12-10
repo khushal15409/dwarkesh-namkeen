@@ -4,11 +4,7 @@
 
 @section('content')
     <x-admin.page-header eyebrow="Catalogue" title="Categories"
-        description="Group products on the website. Hidden categories, and every product in them, disappear from the shop.">
-        <x-slot:actions>
-            <a href="{{ route('admin.categories.create') }}" class="btn btn-primary"><x-admin.icon name="plus" :size="17" /> New category</a>
-        </x-slot:actions>
-    </x-admin.page-header>
+        description="Group products on the website. Hidden categories, and every product in them, disappear from the shop." />
 
     @include('admin.partials.flash')
 
@@ -20,38 +16,36 @@
             <a href="{{ route('admin.categories.create') }}" class="btn btn-primary mt-6"><x-admin.icon name="plus" :size="17" /> New category</a>
         </div>
     @else
-        <div class="card overflow-hidden">
-            {{-- Column labels (desktop only) --}}
-            <div class="hidden grid-cols-[3.5rem_minmax(0,1fr)_7rem_7rem_6.5rem] items-center gap-4 border-b border-line/70 bg-paper/60 px-5 py-3 text-xs font-bold uppercase tracking-wider text-ink-soft md:grid">
-                <span></span><span>Category</span><span>Products</span><span>Status</span><span class="text-right">Actions</span>
-            </div>
-            <ul class="divide-y divide-line/70">
-                @foreach ($categories as $category)
-                    @php($img = $category->image ? asset('storage/'.$category->image) : asset(config('admin.placeholder_images.category')))
-                    <li class="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3.5 transition hover:bg-paper/50 sm:px-5 md:grid-cols-[3.5rem_minmax(0,1fr)_7rem_7rem_6.5rem]">
-                        <img src="{{ $img }}" alt="" class="size-14 rounded-xl border border-line bg-paper object-cover" loading="lazy">
-                        <div class="min-w-0">
-                            <p class="truncate font-bold text-ink">{{ $category->name_gu }}</p>
-                            <p class="truncate text-sm text-ink-soft">{{ $category->name_en }} <span class="text-ink-soft/60">· /{{ $category->slug }}</span></p>
-                            {{-- Compact meta on phones --}}
-                            <p class="mt-1 flex items-center gap-2 text-xs text-ink-soft md:hidden">
-                                <span>{{ $category->products_count }} {{ \Illuminate\Support\Str::plural('product', $category->products_count) }}</span>
-                                @include('admin.partials.status-pill', ['active' => $category->is_active])
-                            </p>
-                        </div>
-                        <a href="{{ route('admin.products.index', ['category' => $category->id]) }}"
-                            class="hidden text-sm font-semibold text-ink underline-offset-4 hover:text-saffron hover:underline md:block">
+        <x-admin.list-toolbar id="category-filters" placeholder="Search categories" :clear="route('admin.categories.index')">
+            <x-slot:actions>
+            <a href="{{ route('admin.categories.create') }}" class="btn btn-primary max-sm:px-3.5"><x-admin.icon name="plus" :size="17" /> <span class="max-sm:sr-only">New category</span></a>
+            </x-slot:actions>
+        </x-admin.list-toolbar>
+        <x-admin.data-table label="Categories" filters="category-filters"
+            :columns="[['', null, 4, 'w-20'], ['Category', 'name', 1, ''], ['Products', 'products', 3, ''], ['Status', 'status', 2, ''], ['', null, 1, 'w-28 text-right']]">
+            @foreach ($categories as $category)
+                <tr>
+                    <td><img src="{{ $category->image ? asset('storage/'.$category->image) : asset(config('admin.placeholder_images.category')) }}" alt=""
+                            class="size-12 rounded-xl border border-line bg-paper object-cover" loading="lazy"></td>
+                    <td class="max-w-0 min-w-44" data-order="{{ $category->name_en }}">
+                        <a href="{{ route('admin.categories.edit', $category) }}" class="block truncate font-bold text-ink hover:text-saffron">{{ $category->name_gu }}</a>
+                        <span class="block truncate text-sm text-ink-soft">{{ $category->name_en }} <span class="text-ink-soft/60">· /shop/{{ $category->slug }}</span></span>
+                    </td>
+                    <td data-order="{{ $category->products_count }}">
+                        <a href="{{ route('admin.products.index', ['category' => $category->id]) }}" class="text-sm font-semibold whitespace-nowrap text-ink underline-offset-4 hover:text-saffron hover:underline">
                             {{ $category->products_count }} {{ \Illuminate\Support\Str::plural('product', $category->products_count) }}
                         </a>
-                        <span class="hidden md:block">@include('admin.partials.status-pill', ['active' => $category->is_active])</span>
+                    </td>
+                    <td data-order="{{ (int) $category->is_active }}">@include('admin.partials.status-pill', ['active' => $category->is_active])</td>
+                    <td class="text-right">
                         @include('admin.partials.row-actions', [
                             'edit' => route('admin.categories.edit', $category),
                             'delete' => route('admin.categories.destroy', $category),
                             'name' => $category->name_en,
                         ])
-                    </li>
-                @endforeach
-            </ul>
-        </div>
+                    </td>
+                </tr>
+            @endforeach
+        </x-admin.data-table>
     @endif
 @endsection

@@ -72,9 +72,11 @@ class CatalogueAdminTest extends TestCase
         $category = Category::query()->where('slug', 'chakri')->firstOrFail();
         Storage::disk('public')->assertExists($category->image);
 
-        $data = app(Catalogue::class)->forStorefront();
-        $this->assertSame('chakri', $data['categories'][0]['id']);
-        $this->assertSame(['ચકરી', 'Chakri', ''], $data['i18n']['cat.chakri']);
+        app()->setLocale('gu');
+        $live = app(Catalogue::class)->categories()->first();
+        $this->assertSame('chakri', $live->slug);
+        $this->assertSame('ચકરી', $live->name());
+        $this->withSession(['locale' => 'en'])->get('/shop/chakri')->assertOk()->assertSee('<h1 class="dn-phead-title">Chakri</h1>', false);
     }
 
     public function test_category_with_products_cannot_be_deleted(): void
@@ -99,9 +101,9 @@ class CatalogueAdminTest extends TestCase
         $this->assertSame(12, $product->stockFor(250));
         $this->assertSame(0, $product->stockFor(1000));
 
-        $storefront = app(Catalogue::class)->forStorefront()['products'][0];
-        $this->assertSame(['id' => 'surti-sev', 'cat' => 'sev', 'kg' => 320, 'offer' => 1],
-            array_intersect_key($storefront, array_flip(['id', 'cat', 'kg', 'offer'])));
+        $live = app(Catalogue::class)->product('surti-sev');
+        $this->assertSame(['sev', 320, true], [$live->category->slug, $live->price_per_kg, $live->is_offer]);
+        $this->get('/product/surti-sev')->assertOk()->assertSee('id="pw250"', false)->assertDontSee('id="pw500"', false);
     }
 
     public function test_product_validation(): void
@@ -129,10 +131,11 @@ class CatalogueAdminTest extends TestCase
 
         $this->put("/admin/products/{$product->id}", $this->productInput($category, ['slug' => 'surti-sev', 'is_active' => '0']))
             ->assertSessionHasNoErrors();
-        $this->assertSame([], app(Catalogue::class)->forStorefront()['products']);
+        $this->assertTrue(app(Catalogue::class)->products()->isEmpty());
+        $this->get('/product/surti-sev')->assertNotFound();
 
         $category->update(['is_active' => false]);
-        $this->assertSame([], app(Catalogue::class)->forStorefront()['categories']);
+        $this->assertTrue(app(Catalogue::class)->categories()->isEmpty());
     }
 
     public function test_replacing_and_deleting_a_product_image_cleans_up_files(): void

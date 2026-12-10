@@ -2,7 +2,6 @@
 
 /*
  * Store setting defaults, used until an admin saves a value.
- * They match the values in public/js/data.js (DN.config).
  */
 return [
     'brand' => 'Dwarkesh Namkeen',

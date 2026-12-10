@@ -1,4 +1,9 @@
 /* Admin panel behaviour: mobile nav, repeatable rows, unsaved-changes guard, pincode counter. */
+import { initCharts } from './admin/charts';
+import { initDataTables } from './admin/data-tables';
+import { initListToolbars } from './admin/list-toolbar';
+import { initPlacementForm } from './admin/placement';
+import { initSelects } from './admin/select';
 
 function initNav() {
     const shell = document.querySelector('[data-shell]');
@@ -11,6 +16,11 @@ function initNav() {
         b.addEventListener('click', () => setOpen(!shell.hasAttribute('data-nav-open'))),
     );
     document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+
+    // Dropdown menus (<details data-menu>) close on an outside click or Escape.
+    const closeMenus = (except) => document.querySelectorAll('details[data-menu][open]').forEach((d) => d !== except && d.removeAttribute('open'));
+    document.addEventListener('click', (e) => closeMenus(e.target.closest('details[data-menu]')));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && closeMenus(null));
 }
 
 /* <div data-repeater="name"> with a <template> row; inputs use name="name[__i__][field]" */
@@ -65,12 +75,14 @@ function initDirtyGuard() {
     });
 }
 
-/* role=tablist inside [data-tabs]. Remembers the tab in the URL hash, also across a save. */
+/* role=tablist inside [data-tabs]. Remembers the tab in the URL hash, also across a save,
+   except [data-tabs-local] groups (language tabs inside a form), which only switch panels. */
 function initTabs() {
     document.querySelectorAll('[data-tabs]').forEach((root) => {
-        const tabs = [...root.querySelectorAll('[role=tab]')];
+        const tabs = [...root.querySelectorAll('[role=tab]')].filter((t) => t.closest('[data-tabs]') === root);
 
-        const show = (tab, { focus = false, scroll = true } = {}) => {
+        const local = root.hasAttribute('data-tabs-local');
+        const show = (tab, { focus = false, scroll = !local } = {}) => {
             tabs.forEach((t) => {
                 const on = t === tab;
                 t.setAttribute('aria-selected', String(on));
@@ -79,7 +91,7 @@ function initTabs() {
             });
             if (focus) tab.focus();
             if (scroll) tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
-            history.replaceState(null, '', '#' + tab.dataset.tab);
+            if (!local) history.replaceState(null, '', '#' + tab.dataset.tab);
         };
 
         tabs.forEach((tab, i) => {
@@ -91,6 +103,8 @@ function initTabs() {
                 show(tabs[(i + step + tabs.length) % tabs.length], { focus: true });
             });
         });
+
+        if (local) return;
 
         // After a failed save the server opens the tab with errors; otherwise restore the last tab.
         const fromHash = tabs.find((t) => '#' + t.dataset.tab === location.hash);
@@ -118,7 +132,8 @@ function initPincodeCounters() {
     });
 }
 
-/* <form data-confirm="..."> asks in the shared <dialog id="confirm-dialog"> before submitting. */
+/* <form data-confirm="..."> asks in the shared <dialog id="confirm-dialog"> before submitting.
+   Optional data-confirm-label renames the confirm button (default "Delete"). */
 function initConfirm() {
     const dialog = document.getElementById('confirm-dialog');
     if (!dialog) return;
@@ -127,6 +142,7 @@ function initConfirm() {
         if (!form.dataset.confirm || form.dataset.confirmed) return;
         e.preventDefault();
         dialog.querySelector('[data-confirm-message]').textContent = form.dataset.confirm;
+        dialog.querySelector('button[value=ok]').textContent = form.dataset.confirmLabel || 'Delete';
         dialog.returnValue = '';
         dialog.showModal();
         dialog.addEventListener('close', () => {
@@ -196,9 +212,72 @@ function initPackPricing() {
 
 /* Filter bars submit themselves when a select changes. */
 function initAutoSubmit() {
-    document.querySelectorAll('[data-auto-submit]').forEach((form) =>
+    document.querySelectorAll('[data-auto-submit]:not([data-dt-bound])').forEach((form) =>
         form.querySelectorAll('select').forEach((s) => s.addEventListener('change', () => form.requestSubmit())),
     );
+}
+
+/* Home sections: [data-picker] keeps an ordered list of products (add from a select, move, remove). */
+function initPickers() {
+    document.querySelectorAll('[data-picker]').forEach((box) => {
+        const list = box.querySelector('[data-picker-list]');
+        const select = box.querySelector('[data-picker-select]');
+        const tpl = box.querySelector('template');
+        const max = Number(box.dataset.max);
+        const tabCount = document.querySelector(`[data-tab-count="${box.dataset.picker}"]`);
+        const changed = () => box.closest('form')?.dispatchEvent(new Event('input'));
+
+        const refresh = () => {
+            const rows = [...list.querySelectorAll('[data-picker-row]')];
+            const ids = rows.map((r) => r.querySelector('[data-field=id]').value);
+            rows.forEach((row, i) => {
+                row.querySelector('[data-picker-pos]').textContent = i + 1;
+                row.querySelector('[data-picker-move="-1"]').disabled = i === 0;
+                row.querySelector('[data-picker-move="1"]').disabled = i === rows.length - 1;
+            });
+            [...select.options].forEach((o) => o.value && (o.disabled = ids.includes(o.value)));
+            box.querySelector('[data-picker-count]').textContent = rows.length;
+            if (tabCount) tabCount.textContent = rows.length;
+            box.querySelector('[data-picker-empty]').hidden = rows.length > 0;
+            box.querySelector('[data-picker-full]').hidden = rows.length < max;
+            box.querySelector('[data-picker-add]').disabled = rows.length >= max;
+        };
+
+        box.querySelector('[data-picker-add]').addEventListener('click', () => {
+            const opt = select.selectedOptions[0];
+            if (!opt || !opt.value || opt.disabled || list.children.length >= max) return select.focus();
+            const row = tpl.content.firstElementChild.cloneNode(true);
+            const set = (f, v) => (row.querySelector(`[data-field=${f}]`).textContent = v);
+            row.querySelector('[data-field=id]').value = opt.value;
+            row.querySelector('[data-field=img]').src = opt.dataset.img;
+            set('gu', opt.dataset.gu);
+            set('en', opt.dataset.en);
+            set('cat', opt.dataset.cat);
+            row.querySelector('[data-field=hidden]').hidden = opt.dataset.live === '1';
+            list.append(row);
+            select.value = '';
+            select.dispatchEvent(new Event('change')); // let the Select2 box show the reset
+            refresh();
+            changed();
+        });
+
+        list.addEventListener('click', (e) => {
+            const row = e.target.closest('[data-picker-row]');
+            const move = e.target.closest('[data-picker-move]');
+            if (!row) return;
+            if (e.target.closest('[data-picker-remove]')) row.remove();
+            else if (move) {
+                const sibling = move.dataset.pickerMove === '-1' ? row.previousElementSibling : row.nextElementSibling;
+                if (!sibling) return;
+                move.dataset.pickerMove === '-1' ? sibling.before(row) : sibling.after(row);
+                move.focus();
+            } else return;
+            refresh();
+            changed();
+        });
+
+        refresh();
+    });
 }
 
 initNav();
@@ -210,4 +289,10 @@ initConfirm();
 initImageUploads();
 initSlugs();
 initPackPricing();
+initSelects();
+initDataTables();
+initCharts();
+initListToolbars();
+initPlacementForm();
 initAutoSubmit();
+initPickers();

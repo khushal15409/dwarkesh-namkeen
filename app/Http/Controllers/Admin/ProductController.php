@@ -7,8 +7,10 @@ use App\Http\Requests\Admin\ProductRequest;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\UploadedImages;
+use App\Support\DataTable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -16,7 +18,10 @@ class ProductController extends Controller
 {
     public function __construct(private UploadedImages $images) {}
 
-    public function index(Request $request): View
+    /** Sortable columns of the products table. */
+    private const SORTS = ['name' => 'name_en', 'price' => 'price_per_kg', 'status' => 'is_active'];
+
+    public function index(Request $request): View|JsonResponse
     {
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:80'],
@@ -38,15 +43,20 @@ class ProductController extends Controller
                 'offer' => $q->where('is_offer', true),
                 'low' => $q->whereIn('id', $this->lowStockIds()),
             })
-            ->ordered()
-            ->paginate(config('admin.per_page'))
-            ->withQueryString();
+            ->ordered();
+        $sorts = self::SORTS + ['category' => fn (Builder $q, string $dir) => $q->orderBy(
+            Category::query()->select('name_en')->whereColumn('categories.id', 'products.category_id'), $dir)];
+        $total = Product::query()->count();
+
+        if (DataTable::requested($request)) {
+            return DataTable::respond($request, $products, $sorts, 'admin.products.rows', 'products', $total);
+        }
 
         return view('admin.products.index', [
-            'products' => $products,
+            'products' => DataTable::sort($request, $products, $sorts)->paginate(config('admin.per_page'))->withQueryString(),
             'categories' => Category::query()->ordered()->get(['id', 'name_en']),
             'filters' => $filters,
-            'total' => Product::query()->count(),
+            'total' => $total,
         ]);
     }
 

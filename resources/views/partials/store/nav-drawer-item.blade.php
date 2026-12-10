@@ -1,0 +1,1 @@
+<li class="nav-item border-dashed{{ $activeCat === $c->slug ? ' active' : '' }}"><a href="{{ $c->url() }}" class="nav-link d-flex align-items-center gap-3 text-dark p-2"><x-store.use-icon :id="$c->iconId()" /><span>{{ $c->name() }}</span></a></li>

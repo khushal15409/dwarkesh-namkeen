@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -15,8 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->redirectGuestsTo(fn () => route('admin.login'));
-        $middleware->redirectUsersTo(fn () => route('admin.home'));
+        // Admin pages and the storefront each have their own login.
+        $isAdmin = fn (Request $request) => $request->is('admin', 'admin/*');
+        $middleware->redirectGuestsTo(fn (Request $request) => $isAdmin($request) ? route('admin.login') : route('account'));
+        $middleware->redirectUsersTo(fn (Request $request) => $isAdmin($request) ? route('admin.home') : route('account'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
