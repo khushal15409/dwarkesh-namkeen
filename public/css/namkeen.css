@@ -1188,3 +1188,8 @@ button.dn-pc-add:disabled { opacity: .5; cursor: not-allowed; }
 button.dn-pc-wish { padding: 0; cursor: pointer; }
 .dn-link { font-weight: 700; color: var(--dn-red); text-decoration: none; }
 .dn-link:hover { text-decoration: underline; }
+
+/* ----- small helpers (moved out of inline styles) ----- */
+.dn-fit-contain { object-fit: contain; }
+#dnToasts { z-index: 2000; }
+.dn-pay-cod { gap: 8px; color: var(--dn-deep); }

@@ -54,11 +54,7 @@
     </div>
     <div class="dn-ft-bottom"><p class="dn-ft-copy">{{ __('dn.ft.copy') }}</p>
       <div class="dn-ft-pay"><span>{{ __('dn.ft.pay') }}</span>
-        <span class="dn-pay dn-pay-upi">UPI<i>&#9656;</i></span>
-        <span class="dn-pay dn-pay-visa">VISA</span>
-        <span class="dn-pay dn-pay-mc"><i></i><i></i></span>
-        <span class="dn-pay dn-pay-rupay">RuPay<i>&#9656;</i></span>
-        <span class="dn-pay dn-pay-nb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5zM5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18"/></svg><b>Net<br>Banking</b></span>
+        <span class="dn-pay dn-pay-cod"><x-store.icon name="cash" :size="20" />{{ __('dn.pay.cod') }}</span>
       </div>
     </div>
   </div>

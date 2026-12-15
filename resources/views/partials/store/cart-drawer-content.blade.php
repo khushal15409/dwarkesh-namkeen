@@ -8,7 +8,7 @@
         @php($name = $line['product']->name())
         <li class="list-group-item d-flex gap-2 lh-sm align-items-center">
           @include('partials.store.cart-line-form', ['formId' => 'dl-'.$i])
-          <img src="{{ $line['product']->imageUrl() }}" alt="{{ $name }}" width="48" height="58" class="flex-shrink-0" style="object-fit:contain">
+          <img src="{{ $line['product']->imageUrl() }}" alt="{{ $name }}" width="48" height="58" class="flex-shrink-0 dn-fit-contain">
           <div class="flex-grow-1"><h6 class="my-0">{{ $name }}</h6><small class="text-body-secondary">{{ __('dn.w.'.$line['weight']) }} · {{ money($line['unit']) }}</small>
             <div class="d-flex align-items-center gap-2 mt-1"><button form="dl-{{ $i }}" name="q" value="{{ $line['qty'] - 1 }}" class="btn btn-sm btn-outline-dark py-0 px-2 dn-dec" aria-label="−">−</button><span class="px-1">{{ $line['qty'] }}</span><button form="dl-{{ $i }}" name="q" value="{{ $line['qty'] + 1 }}" class="btn btn-sm btn-outline-dark py-0 px-2 dn-inc" aria-label="+">+</button></div></div>
           <div class="text-end"><strong>{{ money($line['total']) }}</strong><br><button form="dl-{{ $i }}" name="q" value="0" class="btn btn-link btn-sm p-0 text-danger dn-del" aria-label="{{ __('dn.cart.remove') }}" title="{{ __('dn.cart.remove') }}"><x-store.use-icon id="trash" :size="18" /></button></div>

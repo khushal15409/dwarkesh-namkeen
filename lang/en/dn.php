@@ -264,4 +264,14 @@ return [
     'ft.nlTitle' => 'Get fresh offers & updates',
     'ft.nlSub' => 'Be the first to know about new products, special offers and festival deals.',
     'ft.nlPh' => 'Enter your email…',
+    // Checkout page
+    'co.contact' => 'Contact details',
+    'co.shipto' => 'Delivery address',
+    'co.step.cart' => 'Cart',
+    'co.step.details' => 'Details',
+    'co.step.done' => 'Order placed',
+    'co.edit' => 'Edit cart',
+    'co.items' => ':n items',
+    'co.secure' => 'Your details are safe and used only for delivery.',
+    'co.cod.sub' => 'Pay in cash when your order arrives.',
 ];

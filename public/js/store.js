@@ -99,7 +99,7 @@
 
   document.addEventListener('submit', function (e) {
     var form = e.target;
-    if (form.id === 'dnCoForm' && e.submitter && e.submitter.id === 'coBtn') {
+    if (form.id === 'dnCoForm' && e.submitter && e.submitter.hasAttribute('data-place')) {
       // stop a second click placing the order twice (the server also ignores a repeated key)
       setTimeout(function () { e.submitter.disabled = true; e.submitter.textContent = T.placing; }, 0);
       return;
