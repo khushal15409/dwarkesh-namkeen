@@ -76,7 +76,6 @@ h1, h2, h3, h4, h5, h6 { line-height: 1.35; color: var(--dn-deep); }
 .btn-check:checked + .btn-outline-dark { background: var(--dn-deep); color: #fff; }
 .post-title { font-size: 1.15rem; }
 .dn-nl-card { background-size: cover !important; background-position: center; }
-.preloader-wrapper { z-index: 3000; }
 
 /* contrast fixes */
 .dn-topbar .dn-lang .btn-outline-light { color: #fff; border-color: rgba(255,255,255,.55); }

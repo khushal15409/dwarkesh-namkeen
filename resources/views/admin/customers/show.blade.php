@@ -15,13 +15,14 @@
 @section('content')
     <x-admin.page-header eyebrow="Customer" :title="$customer->name" :back="route('admin.customers.index')"
         description="Joined {{ $customer->created_at->timezone($tz)->format('j M Y') }}">
-        @if ($customer->phone)
-            <x-slot:actions>
+        <x-slot:actions>
+            <a href="{{ route('admin.customers.edit', $customer) }}" class="btn btn-primary"><x-admin.icon name="edit" :size="17" /> Edit</a>
+            @if ($customer->phone)
                 <a href="tel:+91{{ $customer->phone }}" class="btn border border-line bg-white text-ink hover:border-ink-soft/40">
                     <x-admin.icon name="phone" :size="17" /> Call
                 </a>
-            </x-slot:actions>
-        @endif
+            @endif
+        </x-slot:actions>
     </x-admin.page-header>
 
     @include('admin.partials.flash')
@@ -131,6 +132,8 @@
                     </button>
                 </form>
             </section>
+
+            @include('admin.customers.access')
         </div>
     </div>
 @endsection

@@ -8,6 +8,9 @@
         'general' => ['General', 'store', ['brand', 'phone', 'whatsapp', 'email', 'address']],
         'social' => ['Social', 'share', ['social']],
         'delivery' => ['Delivery', 'truck', ['min_order', 'delivery_charge', 'service_city', 'pincodes', 'area_charges']],
+        'payments' => ['Payments', 'wallet', ['cod_enabled', 'online_enabled']],
+        'customers' => ['Customers', 'users', ['registration_open', 'guest_checkout']],
+        'branding' => ['Branding & SEO', 'image', ['logo', 'favicon', 'og_image', 'seo']],
         'storefront' => ['Storefront', 'eye', ['demo_prices']],
     ];
     $tabErrors = collect($tabs)->map(fn ($tab) => collect($errors->keys())
@@ -38,18 +41,18 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('admin.settings.update') }}" data-dirty-guard="#save-status" novalidate
+    <form method="POST" action="{{ route('admin.settings.update') }}" data-dirty-guard="#save-status" enctype="multipart/form-data" novalidate
         data-tabs @if ($errors->any()) data-tabs-locked @endif>
         @csrf
         @method('PUT')
 
-        {{-- Tab bar: 4 equal columns with stacked icons on phones, pills from sm up --}}
-        <div class="mb-6">
-            <div role="tablist" aria-label="Settings sections" class="grid grid-cols-4 gap-1 rounded-2xl border border-line bg-white p-1.5 sm:inline-flex">
+        {{-- Tab bar: scrolls sideways when the tabs do not fit; stacked icons on phones, pills from sm up --}}
+        <div class="mb-6 max-w-full">
+            <div role="tablist" aria-label="Settings sections" class="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-2xl border border-line bg-white p-1.5 sm:inline-flex">
                 @foreach ($tabs as $key => [$label, $icon])
                     <button type="button" role="tab" id="tab-{{ $key }}" data-tab="{{ $key }}" aria-controls="panel-{{ $key }}"
                         aria-selected="{{ $key === $active ? 'true' : 'false' }}" tabindex="{{ $key === $active ? 0 : -1 }}"
-                        class="relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-semibold sm:min-h-11 sm:flex-row sm:gap-2 sm:whitespace-nowrap sm:text-sm text-ink-soft transition duration-150
+                        class="relative flex min-h-14 min-w-[5.25rem] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-semibold sm:min-h-11 sm:flex-row sm:gap-2 sm:whitespace-nowrap sm:text-sm text-ink-soft transition duration-150
                                hover:bg-paper hover:text-ink aria-selected:bg-olive aria-selected:text-white aria-selected:shadow-sm sm:px-5">
                         <x-admin.icon :name="$icon" :size="18" />
                         {{ $label }}

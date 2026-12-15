@@ -9,7 +9,7 @@
 
 @section('content')
     <x-admin.page-header eyebrow="Sales" title="Orders"
-        description="Every order placed on the website. Prices were worked out by the server at checkout; payment is cash on delivery." />
+        description="Every order placed on the website. Prices were worked out by the server at checkout. Online orders count as new once paid." />
 
     @include('admin.partials.flash')
 
@@ -29,11 +29,27 @@
         @endforeach
     </nav>
 
-    <x-admin.list-toolbar id="order-filters" placeholder="Order number, name or phone" :clear="route('admin.orders.index')">
+    <x-admin.list-toolbar id="order-filters" placeholder="Order number, name or phone" :clear="route('admin.orders.index')" panel>
         @if ($filters['status'] ?? null)
             <x-slot:hidden><input type="hidden" name="status" value="{{ $filters['status'] }}"></x-slot:hidden>
         @endif
         <x-slot:filters>
+            <x-admin.filter label="Payment method">
+                <select name="method" class="control" aria-label="Payment method">
+                    <option value="">Any method</option>
+                    @foreach (\App\Models\Order::PAYMENT_METHODS as $value => $label)
+                        <option value="{{ $value }}" @selected(($filters['method'] ?? '') === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </x-admin.filter>
+            <x-admin.filter label="Payment status">
+                <select name="payment" class="control" aria-label="Payment status">
+                    <option value="">Any payment</option>
+                    @foreach (\App\Models\Order::PAYMENT_STATUSES as $value => $label)
+                        <option value="{{ $value }}" @selected(($filters['payment'] ?? '') === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </x-admin.filter>
             <x-admin.filter label="From">
                 <input type="date" name="from" value="{{ $filters['from'] ?? '' }}" class="control" aria-label="Placed from" @error('to') aria-invalid="true" @enderror>
             </x-admin.filter>
@@ -60,7 +76,7 @@
     @else
         <x-admin.data-table label="Orders" filters="order-filters" :source="route('admin.orders.index')" :total="$all" :paginator="$orders"
             :columns="[['Order', 'date', 1, ''], ['Customer', 'customer', 3, ''], ['Items', 'items', 5, ''],
-                ['Total', 'total', 2, 'text-right'], ['Status', 'status', 2, ''], ['', null, 4, 'w-14 text-right']]">
+                ['Total', 'total', 2, 'text-right'], ['Payment', null, 4, ''], ['Status', 'status', 2, ''], ['', null, 4, 'w-14 text-right']]">
             @include('admin.orders.rows')
         </x-admin.data-table>
     @endif

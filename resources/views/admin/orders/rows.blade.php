@@ -12,6 +12,7 @@
         </td>
         <td class="text-ink-soft whitespace-nowrap">{{ $order->items_count }} {{ \Illuminate\Support\Str::plural('item', $order->items_count) }}</td>
         <td class="text-right font-bold text-ink tabular-nums whitespace-nowrap">₹{{ number_format($order->total) }}</td>
+        <td>@include('admin.orders.payment')</td>
         <td>@include('admin.orders.status', ['status' => $order->status])</td>
         <td class="text-right">
             <a href="{{ route('admin.orders.show', $order) }}" title="Open order" class="inline-grid size-11 place-items-center rounded-full text-ink-soft transition hover:bg-saffron/10 hover:text-saffron">

@@ -13,12 +13,22 @@ use App\Http\Controllers\LegacyRedirectController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RazorpayWebhookController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Middleware\LogoutBlockedCustomer;
+use App\Http\Middleware\RequireCheckoutLogin;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
+
+// Payment gateway callbacks: no session or CSRF token; the signature is checked instead.
+Route::post('/webhooks/razorpay', RazorpayWebhookController::class)->middleware('throttle:120,1')->name('webhooks.razorpay');
+
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 // Storefront.
 Route::middleware([SetLocale::class, LogoutBlockedCustomer::class])->group(function () {
@@ -42,9 +52,13 @@ Route::middleware([SetLocale::class, LogoutBlockedCustomer::class])->group(funct
     Route::post('/cart/pincode', [CartController::class, 'pincode'])->middleware('throttle:30,1')->name('cart.pincode');
     Route::post('/wishlist', [WishlistController::class, 'toggle'])->middleware('throttle:60,1')->name('wishlist.toggle');
 
-    Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout');
-    Route::post('/orders', [CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('orders.store');
+    Route::middleware(RequireCheckoutLogin::class)->group(function () {
+        Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout');
+        Route::post('/orders', [CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('orders.store');
+    });
     Route::get('/order/{number}/thank-you', [CheckoutController::class, 'thanks'])->name('thanks');
+    Route::get('/order/{number}/pay', [PaymentController::class, 'show'])->middleware('throttle:30,1')->name('pay');
+    Route::post('/order/{number}/pay', [PaymentController::class, 'verify'])->middleware('throttle:20,1')->name('pay.verify');
 
     Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('throttle:5,1')->name('newsletter');
     Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.send');
@@ -61,6 +75,7 @@ Route::middleware([SetLocale::class, LogoutBlockedCustomer::class])->group(funct
     });
     Route::middleware('auth')->group(function () {
         Route::put('/account', [AccountController::class, 'update'])->name('account.update');
+        Route::put('/account/password', [AccountController::class, 'password'])->middleware('throttle:6,1')->name('account.password');
         Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     });
 

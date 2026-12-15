@@ -18,7 +18,7 @@ class OrderService
      * Turn a checkout into an order. Only product slugs, pack weights and quantities are taken from
      * the customer: every price, charge and limit comes from the database and store settings.
      *
-     * @param  array{key: string, user_id?: ?int, name: string, phone: string, email?: ?string, address: string, pincode: string, notes?: ?string, items: list<array{id: string, w: int, q: int}>}  $data
+     * @param  array{key: string, pay?: string, user_id?: ?int, name: string, phone: string, email?: ?string, address: string, pincode: string, notes?: ?string, items: list<array{id: string, w: int, q: int}>}  $data
      * @return array{0: Order, 1: bool} the order, and whether it was created by this call
      */
     public function place(array $data): array
@@ -66,7 +66,9 @@ class OrderService
                     'address' => $data['address'],
                     'pincode' => $pincode,
                     'notes' => $data['notes'] ?? null,
-                    'payment_method' => 'cod',
+                    'payment_method' => $data['pay'] ?? 'cod',
+                    'payment_status' => 'pending',
+                    'locale' => app()->getLocale(),
                     'subtotal' => $subtotal,
                     'delivery_charge' => $delivery,
                     'total' => $subtotal + $delivery,

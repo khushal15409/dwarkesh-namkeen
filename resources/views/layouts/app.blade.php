@@ -5,8 +5,6 @@
   </head>
   <body @hasSection('reload') data-dn-reload @endif>
     @include('partials.store.sprite')
-    <div class="preloader-wrapper"><div class="preloader"></div></div>
-    @include('partials.store.cart-drawer')
     @include('partials.store.nav-drawer')
     @include('partials.store.topbar')
     @include('partials.store.header')

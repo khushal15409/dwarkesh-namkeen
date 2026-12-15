@@ -8,7 +8,9 @@ use App\Models\Order;
 use App\Models\User;
 use App\Services\Cart;
 use App\Services\Catalogue;
+use App\Services\OrderMailer;
 use App\Services\OrderService;
+use App\Services\StoreSettings;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -24,15 +26,17 @@ class CheckoutController extends Controller
 
     public const GUEST_ORDERS = 'guest_orders';
 
-    public function show(Request $request, Cart $cart): View
+    public function show(Request $request, Cart $cart, StoreSettings $settings): View
     {
         // One key per checkout, kept until an order is placed, so a double submit cannot order twice.
         $key = $request->session()->get(self::KEY) ?? tap((string) Str::uuid(), fn ($k) => $request->session()->put(self::KEY, $k));
 
-        return view('pages.checkout', ['cart' => $cart->totals(), 'key' => $key, 'user' => $request->user()]);
+        return view('pages.checkout', [
+            'cart' => $cart->totals(), 'key' => $key, 'user' => $request->user(), 'methods' => $settings->paymentMethods(),
+        ]);
     }
 
-    public function store(PlaceOrderRequest $request, Cart $cart, OrderService $orders): RedirectResponse
+    public function store(PlaceOrderRequest $request, Cart $cart, OrderService $orders, OrderMailer $mailer): RedirectResponse
     {
         $items = $cart->orderItems();
         if ($items === []) {
@@ -42,11 +46,14 @@ class CheckoutController extends Controller
         $user = $request->user();
 
         try {
-            [$order] = $orders->place($request->validated() + ['items' => $items, 'user_id' => $user?->id]);
+            [$order, $created] = $orders->place($request->validated() + ['items' => $items, 'user_id' => $user?->id]);
         } catch (CheckoutRejected $e) {
             return back()->withInput()->with('checkout_error', $this->reason($e));
         }
 
+        if ($created) {
+            $mailer->placed($order);
+        }
         $cart->clear();
         $request->session()->forget(self::KEY);
         $request->session()->put(self::LAST_ORDER, $order->number);
@@ -56,20 +63,25 @@ class CheckoutController extends Controller
             $request->session()->put(self::GUEST_ORDERS, array_slice([$order->number, ...$request->session()->get(self::GUEST_ORDERS, [])], 0, 20));
         }
 
-        return redirect()->route('thanks', $order->number);
+        return redirect()->route($order->awaitsPayment() ? 'pay' : 'thanks', $order->number);
     }
 
     /** Shown only to the browser that placed the order, or to the customer who owns it. */
     public function thanks(Request $request, string $number): Response
     {
         $order = Order::query()->with('items')->where('number', $number)->first();
-        $mine = $order && (
-            $request->session()->get(self::LAST_ORDER) === $number
-            || in_array($number, $request->session()->get(self::GUEST_ORDERS, []), true)
-            || ($order->user_id && $order->user_id === $request->user()?->id)
-        );
+        $mine = $order && self::owns($request, $order);
 
         return response()->view('pages.thanks', ['order' => $mine ? $order : null], $mine ? 200 : 404);
+    }
+
+    /** This browser placed the order, the signed-in customer owns it, or the link came signed in an order email. */
+    public static function owns(Request $request, Order $order): bool
+    {
+        return $request->session()->get(self::LAST_ORDER) === $order->number
+            || in_array($order->number, $request->session()->get(self::GUEST_ORDERS, []), true)
+            || ($order->user_id && $order->user_id === $request->user()?->id)
+            || $request->hasValidSignature();
     }
 
     /** A customer's first order fills their saved phone and address. */

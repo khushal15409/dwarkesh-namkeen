@@ -14,9 +14,13 @@
           @include('partials.store.order-items', ['items' => $order->items])
           <div class="dn-sum"><div class="dn-sum-row"><span>{{ __('dn.cart.delivery') }}</span><span>{{ money($order->delivery_charge) }}</span></div><div class="dn-sum-row dn-sum-total"><span>{{ __('dn.cart.total') }}</span><strong>{{ money($order->total) }}</strong></div></div>
           <div class="dn-ty-addr"><x-store.icon name="pin" /><div><strong>{{ __('dn.ty.to') }}</strong><br>{{ $order->customer_name }}, {{ $order->customer_phone }}<br>{{ $order->address }} – {{ $order->pincode }}</div></div>
-          <div class="dn-ty-pay"><x-store.icon name="cash" />{{ __('dn.pay.cod') }}</div>
+          @if ($order->isOnline())
+            <div class="dn-ty-pay"><x-store.icon name="shield" />{{ __('dn.pay.online') }} · {{ __('dn.pay.status.'.$order->payment_status) }}</div>
+          @else
+            <div class="dn-ty-pay"><x-store.icon name="cash" />{{ __('dn.pay.cod') }}</div>
+          @endif
         </div>
-        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4"><a href="{{ route('shop') }}" class="dn-btn dn-btn-red">{{ __('dn.cart.shopmore') }}</a><a href="{{ route('account') }}" class="dn-btn dn-btn-outline">{{ __('dn.acc.orders') }}</a></div>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">@if ($order->awaitsPayment())<a href="{{ route('pay', $order->number) }}" class="dn-btn dn-btn-red">{{ __('dn.pay.now', ['amt' => money($order->total)]) }}</a>@endif<a href="{{ route('shop') }}" class="dn-btn dn-btn-red">{{ __('dn.cart.shopmore') }}</a><a href="{{ route('account') }}" class="dn-btn dn-btn-outline">{{ __('dn.acc.orders') }}</a></div>
       </div>
     @endunless
   </div></section>

@@ -8,7 +8,7 @@ use App\Services\StoreSettings;
 use App\Services\Wishlist;
 use Illuminate\View\View;
 
-/** Data every storefront page shows in its header, menus, cart drawer and footer. */
+/** Data every storefront page shows in its header, menus and footer. */
 class StorefrontComposer
 {
     public function __construct(

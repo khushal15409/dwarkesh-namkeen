@@ -11,7 +11,7 @@
 
 @section('content')
     <x-admin.page-header eyebrow="Order" :title="$order->number" :back="route('admin.orders.index')"
-        description="Placed {{ $placed->format('j M Y, g:i a') }} · Cash on delivery">
+        description="Placed {{ $placed->format('j M Y, g:i a') }} · {{ $order->paymentLabel() }}">
         <x-slot:actions>
             <a href="{{ $order->whatsappUrl() }}" target="_blank" rel="noopener" class="btn btn-primary">
                 <x-admin.icon name="share" :size="17" /> WhatsApp customer
@@ -82,7 +82,7 @@
                 <dl class="grid gap-2 border-t border-line/70 bg-paper/40 px-4 py-4 text-sm sm:px-6">
                     <div class="flex justify-between gap-4"><dt class="text-ink-soft">Subtotal</dt><dd class="tabular-nums">₹{{ number_format($order->subtotal) }}</dd></div>
                     <div class="flex justify-between gap-4"><dt class="text-ink-soft">Delivery ({{ $order->pincode }})</dt><dd class="tabular-nums">₹{{ number_format($order->delivery_charge) }}</dd></div>
-                    <div class="flex justify-between gap-4 border-t border-line/70 pt-2 text-base font-bold"><dt>Total to collect</dt><dd class="tabular-nums">₹{{ number_format($order->total) }}</dd></div>
+                    <div class="flex justify-between gap-4 border-t border-line/70 pt-2 text-base font-bold"><dt>{{ $order->isOnline() ? ($order->isPaid() ? 'Total paid online' : 'Total') : 'Total to collect' }}</dt><dd class="tabular-nums">₹{{ number_format($order->total) }}</dd></div>
                 </dl>
             </section>
         </div>
@@ -134,6 +134,8 @@
                     </form>
                 @endunless
             </section>
+
+            @include('admin.orders.payment-card')
 
             {{-- Customer --}}
             <section aria-labelledby="customer-title" class="card p-4 sm:p-6">

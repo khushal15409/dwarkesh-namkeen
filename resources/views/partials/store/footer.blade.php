@@ -11,7 +11,7 @@
   <img class="dn-ft-bowl dn-ft-bowl-r" src="{{ asset('images/footer/bowl-right.png') }}" alt="" aria-hidden="true" loading="lazy">
   <div class="dn-ft-in">
     <div class="dn-ft-grid">
-      <div class="dn-ft-col dn-ft-brand"><a href="{{ route('home') }}" class="dn-ft-logo" aria-label="{{ __('dn.brand') }}"><img src="{{ asset('images/logo.png') }}" alt="{{ $store->get('brand') }}" width="150" height="120" loading="lazy"></a>
+      <div class="dn-ft-col dn-ft-brand"><a href="{{ route('home') }}" class="dn-ft-logo" aria-label="{{ __('dn.brand') }}"><img src="{{ $store->imageUrl('logo', 'images/logo.png') }}" alt="{{ __('dn.brand') }}" width="150" height="120" loading="lazy"></a>
         <p class="dn-ft-about">{{ __('dn.ft.aboutText') }}</p><span class="dn-ft-swash" aria-hidden="true"></span>
         <div class="dn-ft-socials"><span class="visually-hidden">{{ __('dn.ft.follow') }}</span>
           @foreach ($socials as $name => $href)
@@ -54,7 +54,12 @@
     </div>
     <div class="dn-ft-bottom"><p class="dn-ft-copy">{{ __('dn.ft.copy') }}</p>
       <div class="dn-ft-pay"><span>{{ __('dn.ft.pay') }}</span>
-        <span class="dn-pay dn-pay-cod"><x-store.icon name="cash" :size="20" />{{ __('dn.pay.cod') }}</span>
+        @if ($store->onlinePaymentReady())
+          @include('partials.store.pay-marks')
+        @endif
+        @if ($store->get('cod_enabled') || ! $store->onlinePaymentReady())
+          <span class="dn-pay dn-pay-cod"><x-store.icon name="cash" :size="20" />{{ __('dn.pay.cod') }}</span>
+        @endif
       </div>
     </div>
   </div>

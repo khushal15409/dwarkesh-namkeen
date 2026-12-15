@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Services\Payments\Razorpay;
+use App\Services\StoreSettings;
+use App\Support\Locale;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 
@@ -50,6 +53,21 @@ class UpdateSettingsRequest extends FormRequest
             'area_charges.*.charge' => ['required', 'integer', 'min:0', 'max:10000'],
 
             'demo_prices' => ['boolean'],
+
+            'cod_enabled' => ['boolean'],
+            'online_enabled' => ['boolean'],
+            'registration_open' => ['boolean'],
+            'guest_checkout' => ['boolean'],
+
+            'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
+            'favicon' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:512', 'dimensions:max_width=1024,max_height=1024'],
+            'og_image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:4096'],
+            'remove_logo' => ['boolean'],
+            'remove_favicon' => ['boolean'],
+            'remove_og_image' => ['boolean'],
+            'seo' => ['array:'.implode(',', Locale::LANGS)],
+            'seo.*.description' => ['nullable', 'string', 'max:300'],
+            'seo.*.keywords' => ['nullable', 'string', 'max:300'],
         ];
     }
 
@@ -65,6 +83,8 @@ class UpdateSettingsRequest extends FormRequest
             'area_charges.*.pincode.distinct' => 'Each pincode can have only one area charge.',
             'area_charges.*.charge.required' => 'Each area charge needs an amount.',
             'area_charges.*.charge.*' => 'Area charges must be a whole amount from ₹0 to ₹10,000.',
+            'favicon.dimensions' => 'Use a square favicon no larger than 1024 × 1024.',
+            'seo.*.*.max' => 'Keep this under 300 characters.',
         ];
     }
 
@@ -73,6 +93,14 @@ class UpdateSettingsRequest extends FormRequest
     {
         return [
             function (Validator $validator) {
+                [$cod, $online] = [$this->toggle('cod_enabled'), $this->toggle('online_enabled')];
+                if ($online && ! Razorpay::configured()) {
+                    $validator->errors()->add('online_enabled', 'Add the Razorpay API keys to the .env file before switching on online payment.');
+                }
+                if (! $cod && ! $online) {
+                    $validator->errors()->add('cod_enabled', 'Keep at least one payment method switched on.');
+                }
+
                 $pincodes = (array) $this->input('pincodes');
                 foreach ((array) $this->input('area_charges') as $i => $row) {
                     $pin = $row['pincode'] ?? null;
@@ -108,6 +136,25 @@ class UpdateSettingsRequest extends FormRequest
                 $v['area_charges'] ?? [],
             ),
             'demo_prices' => $this->boolean('demo_prices'),
+            'cod_enabled' => $this->toggle('cod_enabled'),
+            'online_enabled' => $this->toggle('online_enabled'),
+            'registration_open' => $this->toggle('registration_open'),
+            'guest_checkout' => $this->toggle('guest_checkout'),
+            'seo' => collect(Locale::LANGS)->mapWithKeys(fn ($lang) => [$lang => [
+                'description' => trim($v['seo'][$lang]['description'] ?? $this->saved('seo')[$lang]['description'] ?? ''),
+                'keywords' => trim($v['seo'][$lang]['keywords'] ?? $this->saved('seo')[$lang]['keywords'] ?? ''),
+            ]])->all(),
         ];
+    }
+
+    /** A switch from the form, or its saved value when the form did not send it. */
+    private function toggle(string $key): bool
+    {
+        return $this->has($key) ? $this->boolean($key) : (bool) $this->saved($key);
+    }
+
+    private function saved(string $key): mixed
+    {
+        return app(StoreSettings::class)->get($key);
     }
 }

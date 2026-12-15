@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Admin pages and the storefront each have their own login.
         $isAdmin = fn (Request $request) => $request->is('admin', 'admin/*');
         $middleware->redirectGuestsTo(fn (Request $request) => $isAdmin($request) ? route('admin.login') : route('account'));
+        $middleware->validateCsrfTokens(except: ['webhooks/razorpay']);
         $middleware->redirectUsersTo(fn (Request $request) => $isAdmin($request) ? route('admin.home') : route('account'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

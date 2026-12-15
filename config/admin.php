@@ -12,6 +12,7 @@ return [
         'Sales' => [
             ['label' => 'Orders', 'icon' => 'receipt', 'route' => 'admin.orders.index'],
             ['label' => 'Customers', 'icon' => 'users', 'route' => 'admin.customers.index'],
+            ['label' => 'Messages', 'icon' => 'mail', 'route' => 'admin.messages.index'],
         ],
         'Catalogue' => [
             ['label' => 'Products', 'icon' => 'package', 'route' => 'admin.products.index'],

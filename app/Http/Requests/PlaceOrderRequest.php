@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Services\StoreSettings;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * The checkout form: delivery details only. The packs come from the server-side cart
@@ -20,6 +22,7 @@ class PlaceOrderRequest extends FormRequest
         $this->merge([
             'phone' => preg_replace('/\D/', '', (string) $this->input('phone')),
             'pincode' => preg_replace('/\D/', '', (string) $this->input('pincode')),
+            'pay' => $this->input('pay', 'cod'),
         ]);
     }
 
@@ -33,6 +36,7 @@ class PlaceOrderRequest extends FormRequest
             'address' => ['required', 'string', 'min:6', 'max:500'],
             'pincode' => ['required', 'digits:6'],
             'notes' => ['nullable', 'string', 'max:500'],
+            'pay' => ['required', Rule::in(app(StoreSettings::class)->paymentMethods())],
         ];
     }
 
@@ -46,6 +50,7 @@ class PlaceOrderRequest extends FormRequest
             'address.*' => __('dn.co.err.addr'),
             'pincode.*' => __('dn.pin.invalid'),
             'notes.*' => __('dn.co.err.form'),
+            'pay.*' => __('dn.co.err.pay'),
         ];
     }
 }

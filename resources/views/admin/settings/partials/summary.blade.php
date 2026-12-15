@@ -9,6 +9,8 @@
         ['rupee', 'Minimum order', '₹'.number_format($s['min_order'])],
         ['truck', 'Delivery charge', '₹'.number_format($s['delivery_charge']).(count($s['area_charges']) ? ' · '.count($s['area_charges']).' area rates' : '')],
         ['pin', 'Delivers to', $s['service_city'].' · '.count($s['service_pincodes']).' pincodes'],
+        ['wallet', 'Payments', implode(' + ', array_filter([$s['cod_enabled'] ? 'Cash' : null, $s['online_enabled'] && $razorpayReady ? 'Online' : null])) ?: 'Cash'],
+        ['users', 'Sign-ups · guests', ($s['registration_open'] ? 'Open' : 'Closed').' · '.($s['guest_checkout'] ? 'Can order' : 'Must log in')],
         ['eye', 'Demo prices note', $s['demo_prices'] ? 'Shown' : 'Hidden'],
     ];
 @endphp

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\ContactMessage;
 use App\Models\Order;
 use App\Services\Catalogue;
 use App\Services\SiteTexts;
@@ -39,7 +40,10 @@ class AppServiceProvider extends ServiceProvider
 
         // Counts shown next to admin sidebar items, keyed by the item's route.
         View::composer(['admin.partials.sidebar', 'admin.partials.topbar'], function ($view) {
-            $view->with('navBadges', once(fn () => ['admin.orders.index' => Order::query()->new()->count()]));
+            $view->with('navBadges', once(fn () => [
+                'admin.orders.index' => Order::query()->new()->count(),
+                'admin.messages.index' => ContactMessage::query()->unread()->count(),
+            ]));
         });
     }
 }

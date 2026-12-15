@@ -3,7 +3,7 @@
     $navLink = fn (string $route) => 'dn-hnav-link'.(request()->routeIs($route) ? ' active' : '');
 @endphp
 <header class="dn-header"><div class="dn-header-in">
-  <a href="{{ route('home') }}" class="dn-brand" aria-label="{{ __('dn.brand') }}"><img src="{{ asset('images/logo.png') }}" alt="{{ $store->get('brand') }}" class="dn-logo" width="96" height="76"></a>
+  <a href="{{ route('home') }}" class="dn-brand" aria-label="{{ __('dn.brand') }}"><img src="{{ $store->imageUrl('logo', 'images/logo.png') }}" alt="{{ __('dn.brand') }}" class="dn-logo" width="96" height="76"></a>
   <span class="dn-hsep d-none d-lg-block"></span>
   <form id="search-form" class="dn-search" action="{{ route('shop') }}" method="get" role="search">
     <div class="dn-search-cat d-none d-md-flex">
@@ -34,8 +34,8 @@
   </nav>
   <div class="dn-hicons">
     <a href="{{ route('account') }}" class="dn-hicon" aria-label="{{ __('dn.nav.account') }}" title="{{ __('dn.nav.account') }}"><x-store.icon name="user" :size="21" /></a>
-    <a href="{{ route('account') }}#wishlist" class="dn-hicon" aria-label="{{ __('dn.nav.wishlist') }}" title="{{ __('dn.nav.wishlist') }}"><x-store.icon name="heart" :size="21" /><span class="dn-badge dn-wish-count">{{ $wishCount }}</span></a>
-    <a href="{{ route('cart') }}" class="dn-hicon dn-hicon-cart" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-controls="offcanvasCart" aria-label="{{ __('dn.aria.cart') }}" title="{{ __('dn.aria.cart') }}"><x-store.icon name="bag" :size="21" /><span class="dn-badge dn-cart-count">{{ $cart['count'] }}</span></a>
+    <a href="{{ route('account', ['tab' => 'wishlist']) }}" class="dn-hicon" aria-label="{{ __('dn.nav.wishlist') }}" title="{{ __('dn.nav.wishlist') }}"><x-store.icon name="heart" :size="21" /><span class="dn-badge dn-wish-count">{{ $wishCount }}</span></a>
+    <a href="{{ route('cart') }}" class="dn-hicon dn-hicon-cart" aria-label="{{ __('dn.aria.cart') }}" title="{{ __('dn.aria.cart') }}"><x-store.icon name="bag" :size="21" /><span class="dn-badge dn-cart-count">{{ $cart['count'] }}</span></a>
     <button class="dn-hicon dn-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="{{ __('dn.aria.menu') }}"><x-store.icon name="menu" :size="22" :stroke="2" /></button>
   </div>
 </div></header>

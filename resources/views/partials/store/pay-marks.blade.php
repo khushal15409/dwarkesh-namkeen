@@ -1,0 +1,1 @@
+<span class="dn-pay dn-pay-upi">UP<i>I</i></span><span class="dn-pay dn-pay-visa">VISA</span><span class="dn-pay dn-pay-mc" title="Mastercard"><i></i><i></i></span><span class="dn-pay dn-pay-rupay">Ru<i>Pay</i></span>

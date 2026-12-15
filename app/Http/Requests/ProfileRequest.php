@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /** The customer's own name, phone and saved delivery address. */
 class ProfileRequest extends FormRequest
@@ -24,7 +25,7 @@ class ProfileRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'min:2', 'max:120'],
-            'phone' => ['required', 'regex:/^[6-9]\d{9}$/'],
+            'phone' => ['required', 'regex:/^[6-9]\d{9}$/', Rule::unique('users', 'phone')->ignore($this->user()?->id)->whereNull('deleted_at')],
             'address' => ['nullable', 'string', 'min:6', 'max:500'],
             'pincode' => ['nullable', 'digits:6'],
         ];
@@ -34,6 +35,7 @@ class ProfileRequest extends FormRequest
     {
         return [
             'name.*' => __('dn.co.err.name'),
+            'phone.unique' => __('dn.acc.err.phone'),
             'phone.*' => __('dn.co.err.phone'),
             'address.*' => __('dn.co.err.addr'),
             'pincode.*' => __('dn.pin.invalid'),

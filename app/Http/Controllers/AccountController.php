@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ChangePasswordRequest;
 use App\Http\Requests\ProfileRequest;
 use App\Models\Order;
 use App\Services\Wishlist;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 /** /account: login / register for guests; profile, address, orders and wishlist for customers. */
 class AccountController extends Controller
@@ -28,5 +30,13 @@ class AccountController extends Controller
         $request->user()->update($request->validated());
 
         return back()->with('toast', __('dn.acc.saved'));
+    }
+
+    public function password(ChangePasswordRequest $request): RedirectResponse
+    {
+        $request->user()->forceFill(['password' => $request->validated('password'), 'remember_token' => Str::random(60)])->save();
+        $request->session()->regenerate();
+
+        return redirect()->route('account', ['tab' => 'security'])->with('toast', __('dn.acc.pw.saved'));
     }
 }

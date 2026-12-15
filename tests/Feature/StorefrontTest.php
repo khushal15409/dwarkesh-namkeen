@@ -65,7 +65,7 @@ class StorefrontTest extends TestCase
             ->assertRedirect('/shop')->assertSessionHas('cart', ['surti-sev|500' => 2]);
 
         $this->postJson('/cart', ['id' => 'surti-sev', 'w' => 500, 'q' => 5])
-            ->assertOk()->assertJson(['ok' => false, 'cartCount' => 3])->assertJsonStructure(['message', 'drawer', 'wishCount']);
+            ->assertOk()->assertJson(['ok' => false, 'cartCount' => 3])->assertJsonStructure(['message', 'wishCount']);
         $this->assertSame(['surti-sev|500' => 3], session('cart'));
     }
 

@@ -4,11 +4,32 @@
 
 @section('content')
     <x-admin.page-header eyebrow="People" title="Customers"
-        description="Shoppers who made an account on the website. Guest orders are not linked to an account." />
+        description="Shoppers with an account on the website. Guest orders are not linked to an account.">
+        <x-slot:actions>
+            <a href="{{ route('admin.customers.create') }}" class="btn btn-primary"><x-admin.icon name="plus" :size="17" /> Add customer</a>
+        </x-slot:actions>
+    </x-admin.page-header>
 
     @include('admin.partials.flash')
 
-    <x-admin.list-toolbar id="customer-filters" placeholder="Search name, email or mobile" :clear="route('admin.customers.index')" />
+    <x-admin.list-toolbar id="customer-filters" placeholder="Search name, email or mobile" :clear="route('admin.customers.index')">
+        <x-slot:filters>
+            <x-admin.filter label="Status">
+                <select name="status" class="control" aria-label="Account status">
+                    <option value="">All customers</option>
+                    <option value="active" @selected(($filters['status'] ?? '') === 'active')>Active</option>
+                    <option value="blocked" @selected(($filters['status'] ?? '') === 'blocked')>Blocked ({{ $blockedCount }})</option>
+                </select>
+            </x-admin.filter>
+        </x-slot:filters>
+        @if ($total > 0)
+            <x-slot:actions>
+                <a href="{{ route('admin.customers.export', $filters) }}" data-keep-query="{{ route('admin.customers.export') }}" class="btn border border-line bg-white text-ink hover:border-ink-soft/40 max-sm:px-3.5">
+                    <x-admin.icon name="download" :size="17" /> <span class="max-sm:sr-only">Export CSV</span>
+                </a>
+            </x-slot:actions>
+        @endif
+    </x-admin.list-toolbar>
 
     @if ($customers->isEmpty())
         <div class="card grid place-items-center px-6 py-16 text-center">

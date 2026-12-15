@@ -11,6 +11,7 @@
         'per' => __('dn.pd.per', ['w' => '__W__']),
         'instock' => __('dn.pd.instock'),
         'viewCart' => __('dn.cart.view'),
+        'cartUrl' => route('cart'),
         'close' => __('dn.aria.close'),
         'placing' => __('dn.co.placing'),
         'failed' => __('dn.co.err.net'),

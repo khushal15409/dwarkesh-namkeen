@@ -20,7 +20,7 @@
     el.className = 'toast align-items-center text-bg-dark border-0';
     el.setAttribute('role', 'status');
     el.innerHTML = '<div class="d-flex"><div class="toast-body">' + esc(msg) +
-      (cartLink ? ' · <a class="text-warning" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart">' + esc(T.viewCart) + '</a>' : '') +
+      (cartLink ? ' · <a class="text-warning" href="' + esc(T.cartUrl) + '">' + esc(T.viewCart) + '</a>' : '') +
       '</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="' + esc(T.close) + '"></button></div>';
     box.appendChild(el);
     showToast(el);
@@ -83,7 +83,6 @@
   function applyBasket(form, body) {
     setCounts('.dn-cart-count', body.cartCount);
     setCounts('.dn-wish-count', body.wishCount);
-    var drawer = document.getElementById('dnCartDrawer'); if (drawer) drawer.innerHTML = body.drawer;
     if ('wished' in body) {
       var hearts = Array.prototype.slice.call(form.querySelectorAll('.dn-wish'));
       if (form.id) hearts = hearts.concat(Array.prototype.slice.call(document.querySelectorAll('[form="' + form.id + '"].dn-wish')));
